@@ -1,0 +1,139 @@
+/* Module 19 · eenvoudige, visuele leerroute */
+.m19-shell .side-heading{font-size:20px;line-height:1.2}
+.m19-module-progress{background:#fff;border:1px solid #e4ebe3;border-radius:10px;padding:15px 18px;margin:0 0 16px}
+.m19-progress-copy{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#7d8b7d;font-size:10px;font-weight:800}
+.m19-progress-copy span{letter-spacing:.08em}
+.m19-progress-copy b{color:#4b604b;font-size:11px}
+.m19-progress-track{height:5px;border-radius:99px;background:#edf1e9;overflow:hidden;margin:10px 0 11px}
+.m19-progress-track i{display:block;height:100%;width:0;border-radius:inherit;background:#94b743;transition:width .2s}
+.m19-step-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.m19-step-track button{min-width:0;display:flex;align-items:center;gap:7px;border:0;background:transparent;padding:4px 2px;color:#8b968b;font-size:10px;text-align:left}
+.m19-step-track button>span:first-child{width:17px;height:17px;flex:none;border:1px solid #cbd4c8;border-radius:50%;background:#fff}
+.m19-step-track button.active{color:#38533b;font-weight:800}
+.m19-step-track button.active>span:first-child{border:5px solid #8faf42}
+.m19-step-track button.done>span:first-child{border-color:#759a45;background:#759a45;box-shadow:inset 0 0 0 4px #fff}
+.m19-step-track .step-name{line-height:1.2}
+.m19-shell #lessonNav{gap:4px}
+.m19-shell #lessonNav button{min-height:38px;padding:8px 9px;gap:8px;font-size:10px}
+.m19-shell #lessonNav button>span:nth-child(2){min-width:0;line-height:1.3;white-space:normal}
+.m19-shell #lessonNav button .number{min-width:20px;color:inherit}
+.m19-shell #lessonNav button.done .navcheck{color:#c9e77e;font-weight:900}
+.m19-shell #lessonNav button.active .navcheck{color:#26371f}
+.m19-shell .lesson-top{margin-bottom:18px}
+.m19-simple-panel{min-height:320px}
+.m19-simple-panel>h2{max-width:760px}
+.m19-simple-body{display:grid;gap:16px;margin-top:18px}
+.m19-simple-kicker{display:block;color:#82977d;font-size:9px;font-weight:850;letter-spacing:.12em;text-transform:uppercase;margin-bottom:7px}
+.m19-simple-hero-copy{padding:17px 19px;border:1px solid #e4ebe0;border-radius:9px;background:linear-gradient(135deg,#f5f8ef,#fbfcf9)}
+.m19-simple-hero-copy h3{font-size:16px;color:#354a36;margin-bottom:6px}
+.m19-simple-hero-copy p,.m19-simple-card p{color:#68766a;font-size:12px;line-height:1.65}
+.m19-simple-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.m19-simple-card{position:relative;min-width:0;padding:15px;border:1px solid #e5ebe3;border-radius:9px;background:#fff}
+.m19-simple-card-index{display:inline-flex;align-items:center;min-height:22px;padding:3px 7px;border-radius:5px;background:#eef4e6;color:#64803d;font-size:9px;font-weight:850;letter-spacing:.04em}
+.m19-simple-card h3{margin:9px 0 5px;color:#354a38;font-size:14px}
+.m19-simple-flow{display:flex;align-items:stretch;gap:7px;padding:14px;border:1px solid #e5ebe3;border-radius:9px;background:#fbfcfa}
+.m19-simple-flow-item{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:12px;border:1px solid #e3e9e1;border-radius:8px;background:#fff}
+.m19-simple-flow-label{color:#8b9a82;font-size:8px;font-weight:850;letter-spacing:.1em}
+.m19-simple-flow-item b{display:block;margin:6px 0 4px;color:#344b37;font-size:12px;line-height:1.35}
+.m19-simple-flow-item small{color:#718073;font-size:10px;line-height:1.5}
+.m19-simple-arrow{align-self:center;flex:none;color:#8da37d;font-size:18px;font-weight:800}
+.m19-simple-note{padding:13px 15px;border-left:3px solid #9bb85c;border-radius:0 7px 7px 0;background:#f3f7eb;color:#596b4e}
+.m19-simple-note b{display:block;margin-bottom:4px;color:#44573c;font-size:11px}
+.m19-simple-note p{font-size:11px;line-height:1.6}
+.m19-simple-note.is-warning{border-color:#d29a45;background:#fcf6e9;color:#765c36}
+.m19-simple-note.is-warning b{color:#72552d}
+.m19-simple-note.is-safety{border-color:#788b71;background:#f1f4ef;color:#53634f}
+.m19-simple-question{padding:16px;border:1px solid #e3eae1;border-radius:10px;background:#f9fbf8}
+.m19-simple-question h3{margin:0 0 12px;color:#344838;font-size:15px;line-height:1.45}
+.m19-simple-options{display:grid;gap:8px}
+.m19-simple-options button{display:flex;align-items:flex-start;gap:10px;width:100%;padding:11px 12px;border:1px solid #dfe7dd;border-radius:8px;background:#fff;color:#48574a;font-size:11px;line-height:1.5;text-align:left;transition:border-color .15s,background .15s}
+.m19-simple-options button:hover{border-color:#91a98d;background:#fbfdf9}
+.m19-simple-options button.is-selected{border-color:#7b9d63;background:#f0f6ea}
+.m19-option-letter{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;background:#edf2e7;color:#607a42;font-size:10px;font-weight:850}
+.m19-simple-options button.is-selected .m19-option-letter{background:#76954f;color:#fff}
+.m19-simple-feedback{min-height:0;margin:10px 0 0;padding:0;color:#667264;font-size:11px;line-height:1.6}
+.m19-simple-feedback:not(:empty){padding:10px 12px;border-radius:7px;background:#f1f4ef}
+.m19-simple-feedback.is-correct:not(:empty){background:#edf6e9;color:#3c653e}
+.m19-simple-feedback.is-try:not(:empty){background:#fbf5e9;color:#795e31}
+.m19-wind-demo{display:grid;grid-template-columns:minmax(230px,.9fr) minmax(240px,1.1fr);gap:14px;align-items:center;padding:14px;border:1px solid #e2eae0;border-radius:10px;background:linear-gradient(135deg,#f5f8f1,#fbfcfa)}
+.m19-wind-scene{display:grid;justify-items:center;gap:4px;padding:8px 12px 10px;border-radius:9px;background:#fff;border:1px solid #e7ece5}
+.m19-wind-scene svg{display:block;width:min(100%,260px);height:auto}
+.m19-tower{fill:#e6ebdf;stroke:#71896d;stroke-width:3}
+.m19-ground{fill:none;stroke:#9dab98;stroke-width:3;stroke-linecap:round}
+.m19-blade{fill:#a9c66a;stroke:#6b8a4e;stroke-width:2;stroke-linejoin:round}
+#m19WindRotor{transform-box:fill-box;transform-origin:center;animation:m19RotorSpin var(--m19-spin-duration,2.8s) linear infinite}
+.m19-hub{fill:#486448;stroke:#fff;stroke-width:2}
+.m19-generator-box{fill:#eef3e8;stroke:#71896d;stroke-width:2}
+.m19-svg-label{fill:#50634e;font:700 8px 'DM Sans',Arial,sans-serif}
+.m19-cable{fill:none;stroke:#71896d;stroke-width:2}
+.m19-lamp{fill:#eef1e8;stroke:#788c68;stroke-width:2}
+.m19-lamp.is-on{fill:#f3c965;stroke:#c99c39;filter:drop-shadow(0 0 7px #f2c563)}
+.m19-wind-stage-label{color:#657660;font-size:9px;font-weight:800;letter-spacing:.06em}
+.m19-wind-controls{display:grid;gap:7px;align-content:center}
+.m19-wind-controls label{color:#405541;font-size:11px;font-weight:800}
+.m19-wind-controls input[type=range]{width:100%;accent-color:#799c4e}
+.m19-meter-labels{display:flex;justify-content:space-between;color:#89958a;font-size:9px}
+.m19-simple-meter{height:9px;border-radius:99px;overflow:hidden;background:#e5eadf}
+.m19-simple-meter span{display:block;width:48%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b6cc78,#6f9650);transition:width .2s}
+#m19WindLevel{color:#456145;font-size:11px}
+#m19WindExplanation{color:#69776a;font-size:10px;line-height:1.55}
+.m19-principle-card{display:flex;align-items:center;gap:13px;padding:13px 15px;border:1px solid #e3eae0;border-radius:9px;background:#fff}
+.m19-principle-icon{display:grid;place-items:center;width:48px;height:42px;flex:none;border-radius:8px;background:#eef4e8;color:#567744;font-size:11px;font-weight:900}
+.m19-principle-card p{color:#68766a;font-size:11px;line-height:1.6}
+.m19-principle-card b{color:#3e573f}
+.m19-battery-demo{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;align-items:center;padding:15px;border:1px solid #e3eae0;border-radius:10px;background:#f9fbf8}
+.m19-battery-visual{display:grid;justify-items:center;gap:5px}
+.m19-battery-cap{width:24px;height:8px;border-radius:4px 4px 0 0;background:#728b66}
+.m19-battery-body{position:relative;width:70px;height:122px;overflow:hidden;border:3px solid #718a67;border-radius:10px;background:#fff}
+.m19-battery-body i{position:absolute;right:3px;bottom:3px;left:3px;height:76%;border-radius:4px;background:linear-gradient(0deg,#8eb15a,#c4d88b);transition:height .35s}
+#m19BatteryPercent{color:#5e7355;font-size:9px;text-align:center}
+.m19-battery-copy{min-width:0}
+.m19-battery-options{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:10px}
+.m19-simple-panel .m19-battery-options button[aria-pressed="true"]{border-color:#7b9d63;background:#f0f6ea;color:#354f36}
+.m19-battery-copy>p{color:#68766a;font-size:11px;line-height:1.6}
+.m19-simple-panel .m19-battery-options button{justify-content:center;align-items:center;text-align:center}
+.m19-shell .right-source{line-height:1.55}
+.m19-quick-rule{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:9px 10px;border:1px solid #e7ece3;border-radius:7px;background:#fafcf9;color:#50604f;font-size:10px}
+.m19-quick-rule b{color:#486343;font-size:10px}
+.m19-shell .right-source>p{margin-top:12px}
+.m19-toast{position:fixed;z-index:100;left:50%;bottom:24px;transform:translate(-50%,12px);opacity:0;pointer-events:none;max-width:min(90vw,520px);padding:11px 15px;border-radius:8px;background:#1c2b20;color:#fff;font-size:11px;line-height:1.5;text-align:center;box-shadow:0 7px 25px #0003;transition:opacity .2s,transform .2s}
+.m19-toast.show{transform:translate(-50%,0);opacity:1}
+@keyframes m19RotorSpin{to{transform:rotate(360deg)}}
+@media(max-width:800px){.m19-shell .lesson-layout{grid-template-columns:1fr}.m19-shell .right{display:none}.m19-simple-panel{min-height:0}}
+@media(max-width:600px){
+  .m19-shell .lesson-wrap{padding-left:14px;padding-right:14px}
+  .m19-shell .lesson-top{display:block}
+  .m19-shell .lesson-badge{display:inline-flex;margin-top:11px;white-space:normal}
+  .m19-progress-copy{align-items:flex-start;flex-direction:column;gap:4px}
+  .m19-step-track{gap:3px}
+  .m19-step-track button{font-size:9px;gap:5px}
+  .m19-step-track .step-name{font-size:8px;letter-spacing:0}
+  .m19-simple-panel{padding:19px}
+  .m19-simple-cards{grid-template-columns:1fr 1fr;gap:8px}
+  .m19-simple-card{padding:11px}
+  .m19-simple-card h3{font-size:12px}
+  .m19-simple-card p{font-size:10px}
+  .m19-simple-flow{flex-direction:column;gap:5px;padding:10px}
+  .m19-simple-flow-item{width:100%;padding:10px}
+  .m19-simple-arrow{align-self:center;transform:rotate(90deg);line-height:1}
+  .m19-wind-demo{grid-template-columns:1fr;padding:10px}
+  .m19-wind-scene svg{max-height:205px}
+  .m19-battery-demo{grid-template-columns:90px minmax(0,1fr);gap:11px;padding:11px}
+  .m19-battery-body{width:58px;height:100px}
+  .m19-battery-options{grid-template-columns:1fr}
+  .m19-shell .lesson-bottom .btn{padding:10px 9px;font-size:11px}
+  .m19-shell footer{font-size:8px}
+}
+@media(max-width:380px){
+  .m19-simple-cards{grid-template-columns:1fr}
+  .m19-battery-demo{grid-template-columns:1fr}
+  .m19-battery-visual{display:flex;justify-content:center}
+  .m19-battery-cap{display:none}
+  .m19-battery-body{height:82px;width:78px}
+  .m19-simple-flow-item small{font-size:10px}
+  .m19-shell .lesson-top h1{font-size:24px}
+}
+@media(prefers-reduced-motion:reduce){
+  #m19WindRotor{animation:none!important}
+  .m19-simple-meter span,.m19-battery-body i{transition:none}
+}

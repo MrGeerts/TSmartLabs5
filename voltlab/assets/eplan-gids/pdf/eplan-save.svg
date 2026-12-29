@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">5 · Sla de PDF op met een duidelijke naam</text>
+
+<rect x="116" y="132" width="728" height="224" rx="14" fill="#fbfcfa" stroke="#dfe7dc" stroke-width="2"/>
+<text x="151" y="170" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">PDF OPSLAAN</text>
+<text x="150" y="212" font-family="Arial,sans-serif" font-size="14" fill="#68786b">Bestandsnaam</text>
+<rect x="150" y="225" width="572" height="50" rx="7" fill="#fff" stroke="#bfcdbb" stroke-width="2"/><text x="169" y="256" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#34483a">5EI_Achternaam_Voornaam_Motorschakelingen.pdf</text>
+<rect x="745" y="225" width="78" height="50" rx="8" fill="#fff5f4" stroke="#d85b5b" stroke-width="3"/><text x="784" y="256" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#a73f3f">Opslaan</text>
+<rect x="150" y="295" width="590" height="34" rx="7" fill="#eef4e8"/><text x="169" y="317" font-family="Arial,sans-serif" font-size="14" fill="#50634c">Kies eerst de juiste map en controleer de extensie .pdf.</text>
+</svg>

@@ -1,0 +1,425 @@
+/* TSmartLabs · Leerplanreferenties (separate from personal dashboard LPD) */
+#tsm-lpd-ref-root,
+#tsm-lpd-ref-root * {
+  box-sizing: border-box;
+}
+
+.sidebar.tsm-lpd-ref-managed {
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+
+.sidebar.tsm-lpd-ref-managed > :not(nav):not(#tsm-lpd-ref-root) {
+  flex: 0 0 auto;
+}
+
+.sidebar.tsm-lpd-ref-managed > nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+#tsm-lpd-ref-root.tsm-lpd-ref-sidebar {
+  position: relative;
+  z-index: 16;
+  display: block;
+  width: 100%;
+  flex: 0 0 auto;
+  margin-top: auto;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  background: inherit;
+  color: #f4f8f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: auto;
+}
+
+#tsm-lpd-ref-root.tsm-lpd-ref-inline {
+  position: relative;
+  z-index: 16;
+  display: block;
+  width: min(250px, 100%);
+  color: #f4f8f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  pointer-events: auto;
+}
+
+#tsm-lpd-ref-root.tsm-lpd-ref-fallback {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 2147483000;
+  width: min(250px, calc(100vw - 24px));
+  color: #f4f8f2;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+#tsm-lpd-ref-open {
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid rgba(180, 220, 178, .28);
+  border-radius: 11px;
+  color: #f7fbf5;
+  background: #183b2b;
+  box-shadow: 0 7px 22px rgba(0, 0, 0, .19), inset 0 1px 0 rgba(255, 255, 255, .08);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  transition: transform .16s ease, border-color .16s ease, background-color .16s ease;
+}
+
+#tsm-lpd-ref-open:hover {
+  transform: translateY(-1px);
+  border-color: rgba(198, 235, 154, .75);
+  background: #22563b;
+}
+
+#tsm-lpd-ref-open:focus-visible,
+#tsm-lpd-ref-close:focus-visible {
+  outline: 3px solid #e5c957;
+  outline-offset: 3px;
+}
+
+#tsm-lpd-ref-root .tsm-lpd-ref-mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 26px;
+  border: 1px solid rgba(192, 226, 145, .25);
+  border-radius: 7px;
+  color: #d6e99c;
+  background: rgba(207, 231, 152, .1);
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: .11em;
+}
+
+#tsm-lpd-ref-root .tsm-lpd-ref-button-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+#tsm-lpd-ref-root .tsm-lpd-ref-arrow {
+  flex: 0 0 auto;
+  color: #c8df8e;
+  font-size: 16px;
+  line-height: 1;
+}
+
+#tsm-lpd-ref-dialog {
+  width: min(780px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid rgba(184, 214, 186, .26);
+  border-radius: 20px;
+  color: #203027;
+  background: #fbfcfa;
+  box-shadow: 0 26px 90px rgba(5, 16, 10, .38);
+}
+
+#tsm-lpd-ref-dialog::backdrop {
+  background: rgba(11, 23, 17, .68);
+  backdrop-filter: blur(3px);
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-shell {
+  display: flex;
+  flex-direction: column;
+  max-height: min(88vh, 900px);
+  max-height: min(88dvh, 900px);
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px 20px;
+  border-bottom: 1px solid #e8eee8;
+  background: #fbfcfa;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-heading-group {
+  min-width: 0;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-brand {
+  margin: 0 0 9px;
+  color: #7a9541;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-title {
+  margin: 0;
+  color: #1f2b24;
+  font-family: inherit;
+  font-size: clamp(23px, 4vw, 31px);
+  font-weight: 780;
+  letter-spacing: -.035em;
+  line-height: 1.1;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-subtitle {
+  max-width: 610px;
+  margin: 10px 0 0;
+  color: #69776c;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+#tsm-lpd-ref-close {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #dfe7df;
+  border-radius: 10px;
+  color: #425447;
+  background: #f3f6f1;
+  font: 400 25px/1 ui-sans-serif, system-ui, sans-serif;
+  cursor: pointer;
+}
+
+#tsm-lpd-ref-close:hover {
+  color: #14291d;
+  background: #e9f0e5;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-scroll {
+  min-height: 0;
+  padding: 18px 28px 26px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-moduleline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  color: #506054;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-module-title {
+  min-width: 0;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-count {
+  flex: 0 0 auto;
+  padding: 6px 9px;
+  border: 1px solid #e0e9dc;
+  border-radius: 999px;
+  color: #577043;
+  background: #f2f7ed;
+  font-size: 10px;
+  letter-spacing: .01em;
+  text-transform: none;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-card {
+  margin: 0 0 13px;
+  padding: 17px 18px 14px;
+  border: 1px solid #e1e9e1;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(23, 45, 31, .035);
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 11px;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-number {
+  color: #315d3d;
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-section {
+  color: #829083;
+  font-size: 10px;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-relation {
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid #dbe8d6;
+  border-radius: 999px;
+  color: #476b3d;
+  background: #f1f7ec;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-relation.is-partial {
+  border-color: #efdfb4;
+  color: #886a24;
+  background: #fff8e8;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-copy {
+  margin: 0 0 10px;
+  color: #4d5d51;
+  font-size: 12px;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-objective {
+  margin-bottom: 13px;
+  color: #25352a;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.6;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-rationale {
+  margin: 12px 0 14px;
+  padding: 11px 13px 2px;
+  border-left: 3px solid #9bbd53;
+  border-radius: 0 9px 9px 0;
+  background: #f6f8f2;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-label {
+  margin: 12px 0 5px;
+  color: #70834a;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: .1em;
+  line-height: 1.45;
+  text-transform: uppercase;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-rationale .tsm-lpd-ref-label {
+  margin-top: 0;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-source {
+  margin: 12px 0 0;
+  padding-top: 9px;
+  border-top: 1px solid #edf1eb;
+  color: #8b978c;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-empty {
+  margin: 0;
+  padding: 18px;
+  border: 1px dashed #ccd9c8;
+  border-radius: 12px;
+  color: #5d6b60;
+  background: #f7f9f5;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+#tsm-lpd-ref-dialog .tsm-lpd-ref-source-note {
+  margin: 8px 0 0;
+  color: #89958b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+@media (max-width: 640px) {
+  #tsm-lpd-ref-root.tsm-lpd-ref-sidebar {
+    padding: 9px 10px max(11px, env(safe-area-inset-bottom));
+  }
+
+  #tsm-lpd-ref-open {
+    min-height: 46px;
+    padding: 0 11px;
+  }
+
+  #tsm-lpd-ref-dialog {
+    width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 16px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-shell {
+    max-height: calc(100vh - 16px);
+    max-height: calc(100dvh - 16px);
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-header {
+    gap: 12px;
+    padding: 19px 17px 15px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-title {
+    font-size: 24px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-subtitle {
+    font-size: 11px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-scroll {
+    padding: 14px 14px 20px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-moduleline {
+    align-items: flex-start;
+    font-size: 10px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-card {
+    padding: 14px 13px 12px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-objective {
+    font-size: 13px;
+  }
+
+  #tsm-lpd-ref-dialog .tsm-lpd-ref-copy {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #tsm-lpd-ref-open {
+    transition: none;
+  }
+}

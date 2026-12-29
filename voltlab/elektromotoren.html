@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="theme-color" content="#142f23">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-name" content="TSmartLabs">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="TSmartLabs">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Elektromotoren: opbouw, soorten en werking | TSmartLabs</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app-icons/tsmartlabs-mark-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/tsmartlabs-192.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/app-icons/tsmartlabs-512.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/tsmartlabs-180.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preload" href="lesson.css?v=lesson-font-woff2-20261211-v1" as="style">
+  <link rel="stylesheet" href="lesson.css?v=lesson-font-woff2-20261211-v1">
+  <link rel="stylesheet" href="lesson-navigation.css?v=module-nav-20261211-v3">
+  <link rel="stylesheet" href="lpd-reference.css?v=lpdref-20261211-v7">
+  <link rel="stylesheet" href="module-assignments.css?v=assignments-task-codes-20261211-v8">
+  <link rel="stylesheet" href="readability.css?v=readability-20261211-v3">
+  <link rel="stylesheet" href="elektromotoren.css?v=m31-motor-atlas-3d-20261211-v3">
+  <link rel="stylesheet" href="brand-lockup.css?v=tsmartlabs-lockup-v4">
+</head>
+<body>
+  <svg style="display:none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 24"><path d="m13 2-9 12h7l-1 8 10-12h-7z"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-lockup" href="index.html"><img class="brand-lockup-image" src="assets/tsmartlabs-lockup-horizontal.svg?v=tsmartlabs-s-accent-20261211-v1" alt="TSmartLabs by TSM"></a>
+      <a href="index.html" class="back"><span>←</span> Terug naar dashboard</a>
+      <div class="side-label">MODULE 31 <span>LEERPAD</span></div>
+      <div class="side-heading">Elektro-<br>motoren<span>.</span></div>
+      <div class="side-progress"><div><span>JOUW VOORTGANG</span><b id="sideCount">0 / 10</b></div><div class="progress-bar"><i id="sideBar"></i></div></div>
+      <nav id="lessonNav" aria-label="Hoofdstukken van deze module"></nav>
+      <div class="side-footer"><div class="footer-icon"><svg><use href="#bolt"/></svg></div><div><b>Stap voor stap.</b><span>Jij kan dit.</span></div></div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu" id="menuBtn" aria-label="Menu openen"><svg><use href="#menu"/></svg></button>
+        <div class="bread"><a href="index.html">MIJN MODULES</a><span>/</span><b>ELEKTROMOTOREN</b></div>
+        <div class="topright"><span class="dot"></span> 3DE GRAAD <span class="topsep">|</span> ELEKTRISCHE INSTALLATIES</div>
+      </header>
+
+      <div class="lesson-wrap" id="lessonWrap">
+        <div class="lesson-top">
+          <div>
+            <div class="eyebrow"><span></span> MODULE 31 / ELEKTRISCHE INSTALLATIES</div>
+            <h1>Elektromotoren: <span>opbouw, soorten en werking.</span></h1>
+            <p>Van magnetisch veld naar draaimoment — onderzoek hoe verschillende motoren energie omzetten en hoe je ze herkent.</p>
+          </div>
+          <button type="button" class="em-print-button" id="printButton" title="De volledige cursus afdrukken">Afdrukbare cursus <span>↗</span></button>
+        </div>
+
+        <div class="lesson-layout" id="lessonLayout">
+          <div class="content">
+            <div id="lessonContent"></div>
+            <div class="lesson-bottom">
+              <button id="prev" class="btn secondary" type="button">← Vorig hoofdstuk</button>
+              <button id="next" class="btn primary" type="button">Volgend hoofdstuk →</button>
+            </div>
+          </div>
+          <aside class="right">
+            <div class="right-card">
+              <div class="right-head">JOUW LEERPAD <span>31</span></div>
+              <div class="right-title">Elke stap telt.</div>
+              <p>Leer op je eigen tempo. Je hoofdstukken en voortgang blijven op dit toestel bewaard.</p>
+              <div class="right-progress"><b id="rightCount">0%</b><span>VAN DE HOOFDSTUKKEN AFGEWERKT</span></div>
+              <div class="progress-bar light"><i id="rightBar"></i></div>
+            </div>
+            <div class="need-help"><div class="help-icon">?</div><div><b>Veilig leren</b><p>Simulaties zijn denkmodellen. Open, bedraad of meet nooit aan een echte motor zonder opdracht, toestemming en begeleiding.</p></div></div>
+            <div class="right-source">
+              <span>VERBIND MET ANDERE LESSEN</span>
+              <p><a href="elektromagnetisme.html">M13 · Elektromagnetisme ↗</a></p>
+              <p><a href="elektrodynamica.html">M14 · Elektrodynamische krachten ↗</a></p>
+              <p><a href="motorschakelingen.html">M16 · Motorschakelingen ↗</a></p>
+            </div>
+          </aside>
+        </div>
+        <footer>TSmartLabs <span>●</span> LEREN DOOR TE DOEN <a href="index.html">NAAR DASHBOARD ↑</a></footer>
+      </div>
+    </main>
+  </div>
+
+  <div id="printCourseContent" class="em-print-course" aria-hidden="true"></div>
+  <script defer src="lpd-reference-data.js?v=lpdref-20261211-v16"></script>
+  <script defer src="lpd-reference.js?v=lpdref-m31-20261211-v1"></script>
+  <script defer src="assets/vendor/three.min.js?v=three-r159-local-mit"></script>
+  <script defer src="m31-motor-atlas.js?v=m31-motor-atlas-3d-20261211-v13"></script>
+  <script defer src="elektromotoren.js?v=m31-motor-atlas-fullscreen-20261211-v11"></script>
+  <script defer src="lesson-navigation.js?v=module-nav-20261211-v3"></script>
+  <script defer src="module-assignments.js?v=module-tasks-m31-20261211-v1"></script>
+
+<script defer src="learning-tracker.js?v=learning-tracker-20261211-v5"></script>
+<script defer src="learning-module-adapter.js?v=learning-module-adapter-20261211-v5"></script>
+</body>
+</html>

@@ -1,0 +1,201 @@
+/* TSmartLabs · shared readability and alignment layer
+   Visual-only overrides; no interaction, positioning, or state rules. */
+@media screen {
+:root {
+  --readability-ink: #26342b;
+  --readability-body: #3f4d43;
+  --readability-muted: #536156;
+  --readability-focus: #456f28;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-size: 15px !important;
+  line-height: 1.55;
+}
+
+/* Keep the main column and nested grid items from forcing horizontal overflow. */
+main,
+main > *,
+main [class*="grid"] > *,
+main [class*="cards"] > *,
+main [class*="columns"] > * {
+  min-width: 0;
+}
+
+/* Reading copy: 14px minimum; preserve larger display headings. */
+main :is(p, li, dd, dt, blockquote),
+dialog :is(p, li, dd, dt, blockquote) {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+main figcaption,
+dialog figcaption {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+main :is(.lead, .text, .lesson-text, .description),
+dialog :is(.lead, .text, .lesson-text, .description) {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+}
+
+main :is(small, .hint, .help-text, .field-help, .field-help-block, .local-note, .sources, .caption, .subtitle),
+dialog :is(small, .hint, .help-text, .field-help, .field-help-block, .local-note) {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+main :is(label, th, td),
+dialog :is(label, th, td) {
+  font-size: 12px !important;
+  line-height: 1.5 !important;
+}
+
+main :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea),
+dialog :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]), select, textarea) {
+  font-size: 14px !important;
+  line-height: 1.5 !important;
+}
+
+/* Compact overlines and chips stay distinct from body copy, but no longer render
+   at the 7–9px sizes used by older module styles. */
+main :is(.eyebrow, .kicker, .chapter-line, .module-pill, .lesson-badge, .card-meta, .class-pill, .tag, .badge, .chip, .step-count, .step-label, .progress-label, .hero-tag, .art-label, .field-label, .term-chip, .side-label),
+main [class*="kicker"],
+main [class*="eyebrow"],
+main [class*="badge"],
+main [class*="tag"],
+main [class*="label"],
+main [class*="meta"],
+main [class*="caption"],
+main [class*="step-count"] {
+  font-size: 11px !important;
+  line-height: 1.45 !important;
+}
+
+/* Improve secondary navigation labels without changing sidebar geometry or colors. */
+aside nav button {
+  font-size: 12px !important;
+  line-height: 1.4 !important;
+}
+
+aside :is(.side-label, .module-tag, .module-tag span, .brand small, .side-progress > div:first-child, .side-intro, .side-quote small, .side-step, .side-footer, .side-footer b, .side-footer span, .side-card > span, .saved-count) {
+  font-size: 10px !important;
+  line-height: 1.5 !important;
+}
+
+aside .side-card p {
+  font-size: 12px !important;
+  line-height: 1.55 !important;
+}
+
+/* Repair pale gray copy on light surfaces without changing text on dark canvases. */
+body:not([data-readability-theme="dark"]) main :is(
+  .welcome p, .section-head p, .lesson-top:not(.ib-top):not(.m20-top) p, .module-head p, #rightChapterDescription,
+  .stat span, .overview-note, .card-meta, .card-bottom span,
+  .cards .card p, .analysis-card p, .mode-card p,
+  .goal p, .key p, .fact p, .diagram-caption, .question .hint, .qa-hint, .right p,
+  .local-note, .field-help, .field-help-block, .legal-footnote, .m20-footer,
+  .content-title .mini, .reference-overline
+) {
+  color: var(--readability-muted) !important;
+}
+
+body:not([data-readability-theme="dark"]) main .lead:not(:where(
+  .hero .lead, .hero-panel .lead, [class*="-hero"] .lead, .m20-top .lead, .ib-top .lead, .plan-top .lead
+)) {
+  color: var(--readability-muted) !important;
+}
+
+body:not([data-readability-theme="dark"]) main :is(
+  .module-head .eyebrow, .lesson-top:not(.ib-top):not(.m20-top) .eyebrow, .welcome .eyebrow, .section-head .eyebrow,
+  .content-title .mini, .reference-overline
+) {
+  color: #526f2c !important;
+}
+
+body:not([data-readability-theme="dark"]) main .panel:not(.hero-panel) .chapter-line {
+  color: #526f2c !important;
+}
+
+body:not([data-readability-theme="dark"]) main .tsm-assignment-section:not(.tsm-assignment-section--launcher) :is(
+  .tsm-assignment-heading p, .tsm-assignment-prompt, .tsm-assignment-footnote
+) {
+  color: var(--readability-muted) !important;
+}
+
+/* Shared course headers, dashboard summaries, and footers often used pale gray
+   on white. Keep accent links and dark sidebars untouched. */
+body:not([data-readability-theme="dark"]) :is(.topbar, .breadcrumb, .bread, .topright, .header-context, footer, .m20-footer) {
+  color: var(--readability-muted) !important;
+}
+
+body:not([data-readability-theme="dark"]) :is(.breadcrumb a, .bread a, .topbar a) {
+  color: #526f2c !important;
+}
+
+body:not([data-readability-theme="dark"]) footer {
+  color: #536156 !important;
+  font-size: 11px !important;
+  letter-spacing: .3px;
+}
+
+body[data-readability-theme="dark"] footer {
+  color: #aab5aa !important;
+  font-size: 11px !important;
+  letter-spacing: .3px;
+}
+
+body:not([data-readability-theme="dark"]) :is(.breadcrumb, .bread, .topright) {
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+}
+
+body:not([data-readability-theme="dark"]) main :is(.primary, .btn-primary, .btn-secondary, .btn-quiet, .btn-danger, .btn-link, .start-button, .complete-button, .module-quick-action, .text-link, .hint-button, .ref-zoom, .eplan-open-all) {
+  font-size: 12px !important;
+  line-height: 1.35 !important;
+}
+
+/* Consistent stretch behavior lets neighbouring cards and frames share clean edges. */
+main :is(.cards, .analysis-cards, .mode-cards, .card-grid, .module-grid, .goals, .key-grid, .type-grid, .concept-row, .section-compare) {
+  align-items: stretch;
+}
+
+main :is(.cards, .analysis-cards, .mode-cards, .card-grid, .module-grid, .goals, .key-grid, .type-grid, .concept-row, .section-compare) > * {
+  min-width: 0;
+  align-self: stretch;
+}
+
+main :is(.card, .panel, .goal, .key, .question, [class*="-card"]) {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+main :is(.button-row, .button-group, .actions-row, .lesson-bottom, .modal-actions) {
+  align-items: center;
+  gap: 10px;
+}
+
+main img,
+dialog img {
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--readability-focus) !important;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  main :is(.button-row, .button-group, .actions-row, .lesson-bottom, .modal-actions) {
+    row-gap: 9px;
+  }
+}
+}

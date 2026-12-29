@@ -1,0 +1,378 @@
+/* Shared visual treatment for the appended "Taken & opdrachten" section. */
+#lessonNav button.tsm-assignments-nav{position:relative}
+#lessonNav button.tsm-assignments-nav .nav-label{min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lessonNav button.tsm-assignments-nav .navcheck,
+#lessonNav button.tsm-assignments-nav .nav-check{font-weight:900}
+#lessonNav button.tsm-assignments-nav.is-done .navcheck,
+#lessonNav button.tsm-assignments-nav.is-done .nav-check{opacity:1}
+
+.tsm-assignment-section{width:100%;margin:0 0 16px;color:#26332a;font-family:inherit}
+.tsm-assignment-panel{padding:clamp(19px,3vw,30px);border:1px solid #e2eae0;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgba(33,52,36,.045)}
+.tsm-assignment-kicker{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:17px;color:#879386;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.tsm-assignment-kicker span:first-child{display:inline-flex;align-items:center;gap:7px;color:#71902d}
+.tsm-assignment-kicker span:first-child::before{width:7px;height:7px;border-radius:50%;background:#a6c83c;content:""}
+.tsm-assignment-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}
+.tsm-assignment-label{margin-bottom:6px;color:#85927f;font-size:9px;font-weight:800;letter-spacing:.13em}
+.tsm-assignment-heading h2{margin:0 0 9px;color:#26332a;font-family:'Space Grotesk','DM Sans',Arial,sans-serif;font-size:clamp(23px,3vw,31px);font-weight:750;letter-spacing:-.045em;line-height:1.12}
+.tsm-assignment-heading h2 span{color:#96b736}
+.tsm-assignment-heading p{max-width:780px;color:#718073;font-size:12px;line-height:1.75}
+.tsm-assignment-progress{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:76px;min-height:70px;padding:9px 12px;border:1px solid #e2ebd5;border-radius:10px;background:#f4f8eb;color:#768568;text-align:center}
+.tsm-assignment-progress b{color:#6d8b2e;font:800 17px/1.15 'Space Grotesk','DM Sans',Arial,sans-serif}
+.tsm-assignment-progress span{margin-top:4px;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tsm-assignment-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:12px}
+.tsm-assignment-list--stacked{grid-template-columns:1fr}
+.tsm-assignment-task{display:flex;flex-direction:column;min-width:0;padding:17px;border:1.5px solid #31593b;border-radius:9px;background:#fbfcfa;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.tsm-assignment-task.is-complete{border-color:#31593b;background:#f7faef;box-shadow:inset 3px 0 0 #a6c83c}
+.tsm-assignment-task.save-error{border-color:#c77b63}
+.tsm-assignment-task-top{display:flex;align-items:center;gap:8px;margin-bottom:11px}
+.tsm-assignment-number{display:grid;place-items:center;width:auto;min-width:52px;height:27px;padding:0 7px;flex:none;border-radius:7px;background:#edf3df;color:#718f30;font:800 10px 'Space Grotesk','DM Sans',Arial,sans-serif;white-space:nowrap}
+.tsm-assignment-kind{padding:5px 8px;border-radius:99px;background:#f0f3ee;color:#758273;font-size:8px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.tsm-assignment-task h3{margin:0 0 7px;color:#334233;font-family:'Space Grotesk','DM Sans',Arial,sans-serif;font-size:15px;font-weight:700;letter-spacing:-.025em;line-height:1.3}
+.tsm-assignment-prompt{color:#69796b;font-size:11px;line-height:1.7}
+.tsm-assignment-result{display:grid;gap:3px;margin-top:12px;padding:10px 11px;border-left:3px solid #a6c83c;border-radius:0 6px 6px 0;background:#f1f6e8;color:#5e7055;font-size:10px;line-height:1.55}
+.tsm-assignment-result b{color:#506640;font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.tsm-assignment-requirements,.tsm-assignment-consumers>section,.tsm-assignment-action{margin-top:10px;padding:10px 11px;border:1px solid #e3eadd;border-radius:7px;background:#fff}
+.tsm-assignment-requirements h4,.tsm-assignment-consumers h4{margin:0 0 6px;color:#536745;font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.tsm-assignment-requirements ol,.tsm-assignment-consumers ul,.tsm-assignment-detail-list ul{display:grid;gap:4px;margin:0;padding-left:17px;color:#657363;font-size:10px;line-height:1.55}
+.tsm-assignment-detail-list{margin-top:10px;padding:10px 11px;border:1px solid #e3eadd;border-radius:7px;background:#fff}
+.tsm-assignment-detail-list h4{margin:0 0 6px;color:#536745;font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.tsm-assignment-consumers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
+.tsm-assignment-consumers>section{margin-top:8px}
+.tsm-assignment-consumers>section:nth-child(1){background:#fbfcfa}
+.tsm-assignment-consumers>section:nth-child(2){border-color:#e4ead8;background:#f7f9f3}
+.tsm-assignment-action{border-color:#dce7d4;background:#f5f8f0}
+.tsm-assignment-action b{display:block;margin-bottom:4px;color:#536745;font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.tsm-assignment-action p{margin:0;color:#5f7057;font-size:10px;line-height:1.6}
+.tsm-assignment-action ol{display:grid;gap:4px;margin:5px 0 0;padding-left:18px;color:#5f7057;font-size:10px;line-height:1.55}
+.tsm-assignment-workflow{margin:0 0 16px;padding:14px 16px;border:1px solid #dfe7d9;border-radius:9px;background:#f8faf6}
+.tsm-assignment-workflow-head>span{color:#829078;font-size:8px;font-weight:850;letter-spacing:.1em}
+.tsm-assignment-workflow-head h3{margin:4px 0 0;color:#334233;font:700 14px/1.3 'Space Grotesk','DM Sans',Arial,sans-serif}
+.tsm-assignment-workflow>ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 22px;margin:11px 0 0;padding-left:20px;color:#62715f;font-size:10px;line-height:1.55}
+.tsm-assignment-safety{margin-top:13px;padding:10px 12px;border-left:3px solid #d49a55;border-radius:0 6px 6px 0;background:#fff7ec;color:#725b3e}
+.tsm-assignment-safety b{display:block;margin-bottom:4px;color:#805e30;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.tsm-assignment-safety p{margin:0;font-size:10px;line-height:1.6}
+.tsm-assignment-teacher-note{margin-top:12px;padding:10px 12px;border:1px solid #e3eadd;border-radius:7px;background:#fff}
+.tsm-assignment-teacher-note>b{color:#536745;font-size:9px;letter-spacing:.04em;text-transform:uppercase}
+.tsm-assignment-teacher-note ul{display:grid;gap:5px;margin:6px 0 0;padding-left:17px;color:#657363;font-size:10px;line-height:1.55}
+.tsm-assignment-attachments{display:grid;gap:7px;margin-top:13px;padding:11px 12px;border:1px solid #e3eadd;border-radius:7px;background:#f7f9f5}
+.tsm-assignment-attachments>span{color:#879386;font-size:8px;font-weight:800;letter-spacing:.1em}
+.tsm-assignment-attachments>div{display:flex;flex-wrap:wrap;gap:8px}
+.tsm-assignment-attachments a,.tsm-assignment-attachments button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:1px solid #dbe5d5;border-radius:6px;background:#fff;color:#50683b;text-decoration:none;font:inherit;font-size:10px;font-weight:800;line-height:1.35;cursor:pointer}
+.tsm-assignment-attachments a:hover,.tsm-assignment-attachments button:hover{border-color:#a6c83c;background:#f4f8eb}
+.tsm-assignment-attachments button.tsm-assignment-pdf-open{border-color:#a6c83c;background:#a6c83c;color:#26351f}
+.tsm-assignment-attachments button.tsm-assignment-pdf-open--orange{border-color:#f3a35c;background:#ffd09a;color:#6e3714}
+.tsm-assignment-attachments button.tsm-assignment-pdf-open--orange:hover{border-color:#e99344;background:#ffc27f;color:#633318}
+.tsm-assignment-attachments button.tsm-assignment-pdf-open--orange:focus-visible{outline:3px solid rgba(234,142,72,.36);outline-offset:2px}
+.tsm-assignment-materials{margin:0 0 16px}
+.tsm-assignment-resource-dialog{box-sizing:border-box;width:min(1040px,calc(100vw - 32px));max-width:calc(100vw - 32px);max-height:94vh;padding:0;border:1px solid #dfe7db;border-radius:12px;background:#fff;color:#29372b;box-shadow:0 25px 80px rgba(0,0,0,.38);overflow:hidden}
+.tsm-assignment-resource-dialog::backdrop{background:rgba(15,24,18,.78);backdrop-filter:blur(3px)}
+.tsm-assignment-resource-dialog[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.tsm-assignment-resource-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#203a2a;color:#fff}
+.tsm-assignment-resource-dialog-head>div{min-width:0}
+.tsm-assignment-resource-dialog-head>div>span{display:block;color:#c5dda9;font-size:8px;font-weight:850;letter-spacing:.12em}
+.tsm-assignment-resource-dialog-head h3{margin:4px 0 0;color:#fff;font:700 15px/1.3 'Space Grotesk','DM Sans',Arial,sans-serif}
+.tsm-assignment-resource-dialog-head button{display:grid;place-items:center;width:36px;height:36px;flex:none;border:1px solid #ffffff30;border-radius:7px;background:#ffffff12;color:#fff;font:600 22px/1 Arial,sans-serif;cursor:pointer}
+.tsm-assignment-resource-dialog-head button:hover{background:#ffffff25}
+.tsm-assignment-resource-page-indicator{flex:none;color:#d8e7cf;font-size:9px;font-weight:800}
+.tsm-assignment-resource-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid #e5ebe2;background:#f6f8f4}
+.tsm-assignment-resource-toolbar button{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:auto;min-height:32px;padding:6px 10px;border:1px solid #dbe5d5;border-radius:6px;background:#fff;color:#50683b;text-align:center;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.tsm-assignment-resource-toolbar button:disabled{opacity:.45;cursor:default}
+.tsm-assignment-resource-toolbar span{flex:1;min-width:100px;color:#657560;font-size:9px;font-weight:800;text-align:center;white-space:nowrap}
+.tsm-assignment-resource-preview{display:flex;align-items:center;justify-content:center;height:min(68vh,720px);min-height:280px;overflow:auto;padding:12px;background:#e9ede7}
+.tsm-assignment-resource-preview img{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;background:#fff;box-shadow:0 4px 18px rgba(29,44,31,.17)}
+.tsm-assignment-resource-dialog-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:10px 14px;border-top:1px solid #e5ebe2;background:#fff}
+.tsm-assignment-resource-dialog-actions a,.tsm-assignment-resource-dialog-actions button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:8px 11px;border:1px solid #dbe5d5;border-radius:6px;background:#fff;color:#50683b;text-decoration:none;font:inherit;font-size:10px;font-weight:800;line-height:1.35;cursor:pointer}
+.tsm-assignment-resource-dialog-actions a:hover,.tsm-assignment-resource-dialog-actions button:hover{border-color:#a6c83c;background:#f4f8eb}
+@media(max-width:600px){.tsm-assignment-resource-dialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:96vh;border-radius:9px}.tsm-assignment-resource-dialog-head{padding:10px 12px}.tsm-assignment-resource-page-indicator{font-size:8px}.tsm-assignment-resource-preview{height:min(68vh,700px);min-height:240px;padding:7px}.tsm-assignment-resource-dialog-actions{justify-content:center;padding:8px}.tsm-assignment-resource-dialog-actions a,.tsm-assignment-resource-dialog-actions button{flex:1}}
+.tsm-assignment-sheet-nav{position:sticky;top:8px;z-index:4;display:grid;gap:9px;margin:0 0 14px;padding:10px;border:1px solid #dfe7da;border-radius:9px;background:rgba(255,255,255,.97);box-shadow:0 5px 16px rgba(36,55,39,.08);backdrop-filter:blur(8px)}
+.tsm-assignment-sheet-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.tsm-assignment-sheet-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 9px;border:1px solid #dfe7da;border-radius:6px;background:#fff;color:#5a6d50;font:inherit;cursor:pointer}
+.tsm-assignment-sheet-tabs button span{font-size:10px;font-weight:800}
+.tsm-assignment-sheet-tabs button small{color:#879284;font-size:8px}
+.tsm-assignment-sheet-tabs button.is-active{border-color:#a6c83c;background:#f1f6e7;color:#384c28;box-shadow:inset 0 -2px 0 #a6c83c}
+.tsm-assignment-sheet-controls,.tsm-assignment-sheet-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tsm-assignment-sheet-controls b,.tsm-assignment-sheet-bottom>span{color:#72806d;font-size:9px;font-weight:800}
+.tsm-assignment-sheet-controls button,.tsm-assignment-sheet-bottom button{min-height:32px;padding:6px 10px;border:1px solid #dce6d6;border-radius:6px;background:#fff;color:#536745;font:inherit;font-size:9px;font-weight:800;cursor:pointer}
+.tsm-assignment-sheet-controls button{flex:1}
+.tsm-assignment-sheet-controls b{min-width:88px;white-space:nowrap;text-align:center}
+.tsm-assignment-sheet-controls button:hover:not(:disabled),.tsm-assignment-sheet-bottom button:hover{border-color:#a6c83c;background:#f4f8eb}
+.tsm-assignment-sheet-controls button:disabled{opacity:.45;cursor:default}
+.tsm-assignment-task[hidden]{display:none!important}
+.tsm-assignment-sheet-bottom{margin-top:13px;padding-top:11px;border-top:1px solid #edf0e9}
+.tsm-assignment-exercise-set{margin-top:13px;border:1.5px solid #3b6244;border-radius:8px;background:#fff;overflow:hidden}
+.tsm-assignment-exercise-set-head{display:flex;align-items:center;gap:10px;padding:11px 13px;background:#f6f9f2;color:#536745}
+.tsm-assignment-exercise-set-head>span:first-child{color:#829078;font-size:8px;font-weight:850;letter-spacing:.1em}
+.tsm-assignment-exercise-set-head>b{font-size:11px}
+.tsm-assignment-exercise-set-head>span:last-child{margin-left:auto;color:#879284;font-size:9px;font-weight:700}
+.tsm-assignment-exercise-list{display:grid;gap:8px;padding:10px}
+.tsm-assignment-exercise{border:1.5px solid #527258;border-radius:7px;background:#fcfdfa;overflow:hidden}
+.tsm-assignment-exercise-head{display:grid;grid-template-columns:minmax(62px,max-content) minmax(165px,.75fr) minmax(0,1.6fr);align-items:center;gap:8px;padding:9px 10px;color:#40503f;background:#f9fbf7;border-bottom:1px solid #edf0e9}
+.tsm-assignment-exercise-head--no-summary{grid-template-columns:minmax(62px,max-content) minmax(0,1fr)}
+.tsm-assignment-exercise-no{display:grid;place-items:center;width:auto;min-width:58px;height:25px;padding:0 6px;border-radius:6px;background:#edf3df;color:#6d8b2e;font:800 9px 'Space Grotesk','DM Sans',Arial,sans-serif;white-space:nowrap}
+.tsm-assignment-exercise-title{font-size:9px;font-weight:800;line-height:1.35}
+.tsm-assignment-exercise-summary{color:#768373;font-size:9px;line-height:1.45}
+.tsm-assignment-exercise-problem{margin:10px 10px 0;padding:10px 12px;border:1px solid #e1e9dc;border-radius:6px;background:#f7f9f3}
+.tsm-assignment-exercise-problem b{display:block;margin:0 0 5px;color:#536745;font-size:8px;font-weight:850;letter-spacing:.09em}
+.tsm-assignment-exercise-problem p{margin:0;color:#495b48;font-size:10px;line-height:1.6}
+.tsm-assignment-exercise-body{display:grid;gap:10px;padding:10px;border-top:1px solid #edf0e9}
+.tsm-assignment-exercise-sketch{margin:0;padding:9px;border:1px solid #e5eae2;border-radius:6px;background:#fff;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.tsm-assignment-exercise-caption{margin:0 0 6px;color:#829078;font-size:8px;font-weight:850;letter-spacing:.09em}
+.tsm-assignment-circuit{display:block;width:100%;max-width:600px;height:auto;margin:0 auto}
+.tsm-assignment-circuit .circuit-heading{fill:#7a8777;font:700 10px Arial,sans-serif;letter-spacing:.8px}
+/* Enlarge every schematic datum so U/I/R indices and values stay readable in print and on screen. */
+.tsm-assignment-circuit .circuit-label{fill:#26332a;font:700 11px Arial,sans-serif}
+.tsm-assignment-circuit .circuit-value{fill:#4d5d4c;font:700 11px Arial,sans-serif}
+.tsm-assignment-circuit .circuit-source-mark{fill:#26332a;font:700 11px Arial,sans-serif}
+.tsm-assignment-circuit .circuit-reading{fill:#435342;font:700 11px Arial,sans-serif}
+.tsm-assignment-circuit .circuit-annotation{fill:#435342;font:700 14px Arial,sans-serif}
+.tsm-assignment-circuit .circuit-source-voltage{fill:#344a33;font:700 14px Arial,sans-serif}
+.tsm-assignment-exercise-sketch figcaption{margin-top:5px;color:#839080;font-size:9px;line-height:1.45}
+.tsm-assignment-exercise-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tsm-assignment-exercise-fields>section{padding:9px 10px;border:1px solid #e7ece3;border-radius:6px;background:#fff}
+.tsm-assignment-exercise-fields h4{margin:0 0 5px;color:#536745;font-size:8px;font-weight:850;letter-spacing:.09em;text-transform:uppercase}
+.tsm-assignment-exercise-fields ul{display:grid;gap:3px;margin:0;padding-left:15px;color:#657363;font-size:9px;line-height:1.5}
+.tsm-assignment-exercise-fields p{margin:0;color:#657363;font-size:9px;line-height:1.55}
+.tsm-assignment-exercise-fields .tsm-assignment-field-question{display:grid;place-items:center;min-height:30px;color:#99a68f;font-size:19px;font-weight:800;line-height:1}
+.tsm-assignment-exercise-fields>.tsm-assignment-exercise-solution{grid-column:1/-1;border-color:#e3ead9;background:#f7f9f3}
+.tsm-assignment-paper-note{ margin-top:12px;padding:10px 12px;border-left:3px solid #a6c83c;border-radius:0 6px 6px 0;background:#f4f8eb;color:#586b4a;font-size:10px;font-weight:700;line-height:1.55}
+.tsm-assignment-work{display:grid;gap:6px;margin-top:13px}
+.tsm-assignment-work>span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:5px;color:#849181;font-size:8px;font-weight:800;letter-spacing:.1em}
+.tsm-assignment-work small{color:#9aa595;font-size:8px;font-weight:600;letter-spacing:0;text-transform:none}
+.tsm-assignment-work textarea{width:100%;min-height:66px;resize:vertical;padding:9px 10px;border:1px solid #dfe7dc;border-radius:6px;outline:none;background:#fff;color:#344234;font:inherit;font-size:11px;line-height:1.55}
+.tsm-assignment-work textarea::placeholder{color:#a3ada0}
+.tsm-assignment-work textarea:focus{border-color:#9cbd4b;box-shadow:0 0 0 3px rgba(166,200,60,.13)}
+.tsm-assignment-done{display:flex;align-items:center;gap:8px;margin-top:11px;color:#6b7a69;font-size:10px;font-weight:750;cursor:pointer}
+.tsm-assignment-done input{width:16px;height:16px;flex:none;margin:0;accent-color:#86a934}
+.tsm-assignment-footnote{margin-top:16px;padding:12px 14px;border:1px solid #edf0e9;border-radius:7px;background:#f7f9f5;color:#7d897c;font-size:10px;line-height:1.65}
+.tsm-assignment-footnote b{color:#526842}
+body.tsm-task-view #stepTrack,
+body.tsm-task-view .m19-module-progress{display:none!important}
+body.tsm-task-view .lesson-layout{grid-template-columns:minmax(0,1fr)!important}
+body.tsm-task-view .lesson-layout>.right{display:none!important}
+body.tsm-task-view .lesson-layout>.content{grid-column:1/-1;width:100%;min-width:0}
+body.tsm-task-view .tsm-assignment-list{grid-template-columns:minmax(0,1fr)!important}
+body.tsm-task-view .tsm-assignment-section--launcher{max-width:none!important;margin:0 0 16px!important}
+
+/* Module 25's launcher has a dark skin; keep the extra work visually native there. */
+.tsm-assignment-section--launcher{max-width:890px;margin:28px auto 0;color:#f1f6f2}
+.tsm-assignment-section--launcher .tsm-assignment-panel{border-color:#2a3e33;background:linear-gradient(155deg,rgba(25,42,33,.98),rgba(17,30,23,.98));box-shadow:0 18px 44px rgba(0,0,0,.14)}
+.tsm-assignment-section--launcher .tsm-assignment-kicker{color:#91a398}
+.tsm-assignment-section--launcher .tsm-assignment-kicker span:first-child{color:#9ce8c7}
+.tsm-assignment-section--launcher .tsm-assignment-kicker span:first-child::before{background:#35d59a}
+.tsm-assignment-section--launcher .tsm-assignment-label{color:#98aa9c}
+.tsm-assignment-section--launcher .tsm-assignment-heading h2{color:#f1f6f2}
+.tsm-assignment-section--launcher .tsm-assignment-heading h2 span{color:#35d59a}
+.tsm-assignment-section--launcher .tsm-assignment-heading p{color:#a8b7ad}
+.tsm-assignment-section--launcher .tsm-assignment-progress{border-color:rgba(53,213,154,.22);background:rgba(29,125,84,.13);color:#a8b7ad}
+.tsm-assignment-section--launcher .tsm-assignment-progress b{color:#9ce8c7}
+.tsm-assignment-section--launcher .tsm-assignment-task{border-color:#4c6e52;background:rgba(10,20,14,.42)}
+.tsm-assignment-section--launcher .tsm-assignment-task.is-complete{border-color:#56795b;background:rgba(19,77,52,.2);box-shadow:inset 3px 0 0 #35d59a}
+.tsm-assignment-section--launcher .tsm-assignment-number{background:rgba(53,213,154,.12);color:#9ce8c7}
+.tsm-assignment-section--launcher .tsm-assignment-kind{background:rgba(255,255,255,.07);color:#b4c2b8}
+.tsm-assignment-section--launcher .tsm-assignment-task h3{color:#f1f6f2}
+.tsm-assignment-section--launcher .tsm-assignment-prompt{color:#b9c7bd}
+.tsm-assignment-section--launcher .tsm-assignment-result{border-left-color:#35d59a;background:rgba(29,125,84,.15);color:#c0d2c6}
+.tsm-assignment-section--launcher .tsm-assignment-result b{color:#a5edcc}
+.tsm-assignment-section--launcher .tsm-assignment-work>span{color:#a8b7ad}
+.tsm-assignment-section--launcher .tsm-assignment-work small{color:#829288}
+.tsm-assignment-section--launcher .tsm-assignment-work textarea{border-color:#344b3d;background:#0c1710;color:#f1f6f2}
+.tsm-assignment-section--launcher .tsm-assignment-work textarea::placeholder{color:#829288}
+.tsm-assignment-section--launcher .tsm-assignment-done{color:#c0cec4}
+.tsm-assignment-section--launcher .tsm-assignment-footnote{border-color:#2a3e33;background:rgba(12,22,16,.68);color:#a8b7ad}
+.tsm-assignment-section--launcher .tsm-assignment-footnote b{color:#9ce8c7}
+
+@media(max-width:760px){
+  .tsm-assignment-heading{align-items:flex-start}
+  .tsm-assignment-progress{min-width:65px;min-height:61px;padding:8px}
+  .tsm-assignment-list{grid-template-columns:1fr}
+  .tsm-assignment-consumers{grid-template-columns:1fr}
+  .tsm-assignment-workflow>ol{grid-template-columns:1fr}
+  .tsm-assignment-exercise-head{grid-template-columns:minmax(62px,max-content) minmax(0,1fr)}
+  .tsm-assignment-exercise-title{grid-column:2;grid-row:1}
+  .tsm-assignment-exercise-summary{grid-column:2;grid-row:2}
+  .tsm-assignment-exercise-fields{grid-template-columns:1fr}
+  .tsm-assignment-sheet-tabs button{flex-direction:column;gap:2px}
+  .tsm-assignment-sheet-controls{flex-wrap:wrap}
+  .tsm-assignment-sheet-controls b{order:-1;width:100%;text-align:center}
+  .tsm-assignment-sheet-controls button{flex:1;min-width:112px}
+}
+@media(max-width:520px){
+  .tsm-assignment-panel{padding:17px 14px}
+  .tsm-assignment-kicker{font-size:8px}
+  .tsm-assignment-heading{gap:9px}
+  .tsm-assignment-heading p{font-size:11px}
+  .tsm-assignment-progress{min-width:58px}
+  .tsm-assignment-progress b{font-size:15px}
+  .tsm-assignment-progress span{font-size:7px}
+  .tsm-assignment-task{padding:14px}
+  .tsm-assignment-exercise-sketch .tsm-assignment-circuit{width:540px;max-width:none;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.tsm-assignment-task{transition:none}}
+
+/* Larger, more readable typography while learners view the task-and-assignment section. */
+body.tsm-task-view .tsm-assignment-kicker{font-size:10px}
+body.tsm-task-view .tsm-assignment-label{font-size:10px}
+body.tsm-task-view .tsm-assignment-heading p{font-size:14px;line-height:1.7}
+body.tsm-task-view .tsm-assignment-progress span{font-size:9px}
+body.tsm-task-view .tsm-assignment-number{font-size:11px}
+body.tsm-task-view .tsm-assignment-kind{font-size:10px}
+body.tsm-task-view .tsm-assignment-task h3{font-size:18px;line-height:1.4}
+body.tsm-task-view .tsm-assignment-prompt{font-size:14px;line-height:1.7}
+body.tsm-task-view .tsm-assignment-result{font-size:13px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-result b{font-size:10px}
+body.tsm-task-view .tsm-assignment-requirements h4,
+body.tsm-task-view .tsm-assignment-consumers h4,
+body.tsm-task-view .tsm-assignment-detail-list h4{font-size:10px}
+body.tsm-task-view .tsm-assignment-requirements ol,
+body.tsm-task-view .tsm-assignment-consumers ul,
+body.tsm-task-view .tsm-assignment-detail-list ul{font-size:13px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-action b{font-size:10px}
+body.tsm-task-view .tsm-assignment-action p,
+body.tsm-task-view .tsm-assignment-action ol{font-size:13px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-workflow-head>span{font-size:10px}
+body.tsm-task-view .tsm-assignment-workflow-head h3{font-size:16px}
+body.tsm-task-view .tsm-assignment-workflow>ol{font-size:13px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-safety b,
+body.tsm-task-view .tsm-assignment-teacher-note>b{font-size:10px}
+body.tsm-task-view .tsm-assignment-safety p,
+body.tsm-task-view .tsm-assignment-teacher-note ul{font-size:12px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-attachments>span{font-size:10px}
+body.tsm-task-view .tsm-assignment-attachments a,
+body.tsm-task-view .tsm-assignment-attachments button{font-size:12px}
+body.tsm-task-view .tsm-assignment-sheet-tabs button span{font-size:12px}
+body.tsm-task-view .tsm-assignment-sheet-tabs button small{font-size:10px}
+body.tsm-task-view .tsm-assignment-sheet-controls b,
+body.tsm-task-view .tsm-assignment-sheet-bottom>span{font-size:11px}
+body.tsm-task-view .tsm-assignment-sheet-controls button,
+body.tsm-task-view .tsm-assignment-sheet-bottom button{font-size:11px}
+body.tsm-task-view .tsm-assignment-exercise-set-head>span:first-child{font-size:10px}
+body.tsm-task-view .tsm-assignment-exercise-set-head>b{font-size:13px}
+body.tsm-task-view .tsm-assignment-exercise-set-head>span:last-child{font-size:11px}
+body.tsm-task-view .tsm-assignment-exercise-no{font-size:10px}
+body.tsm-task-view .tsm-assignment-exercise-title{font-size:12px;line-height:1.45}
+body.tsm-task-view .tsm-assignment-exercise-summary{font-size:11px;line-height:1.55}
+body.tsm-task-view .tsm-assignment-exercise-problem b,
+body.tsm-task-view .tsm-assignment-exercise-caption{font-size:10px}
+body.tsm-task-view .tsm-assignment-exercise-problem p{font-size:12px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-exercise-sketch figcaption{font-size:11px;line-height:1.55}
+body.tsm-task-view .tsm-assignment-exercise-fields h4{font-size:10px}
+body.tsm-task-view .tsm-assignment-exercise-fields ul,
+body.tsm-task-view .tsm-assignment-exercise-fields p{font-size:11px;line-height:1.6}
+body.tsm-task-view .tsm-assignment-paper-note{font-size:13px;line-height:1.65}
+body.tsm-task-view .tsm-assignment-work>span{font-size:10px}
+body.tsm-task-view .tsm-assignment-work small{font-size:10px}
+body.tsm-task-view .tsm-assignment-work textarea{font-size:13px;line-height:1.6}
+body.tsm-task-view .tsm-assignment-done{font-size:12px}
+body.tsm-task-view .tsm-assignment-done input{width:18px;height:18px}
+body.tsm-task-view .tsm-assignment-footnote{font-size:12px;line-height:1.7}
+body.tsm-task-view .tsm-assignment-resource-dialog-head>div>span{font-size:10px}
+body.tsm-task-view .tsm-assignment-resource-dialog-head h3{font-size:17px}
+body.tsm-task-view .tsm-assignment-resource-page-indicator,
+body.tsm-task-view .tsm-assignment-resource-toolbar span{font-size:11px}
+body.tsm-task-view .tsm-assignment-resource-toolbar button,
+body.tsm-task-view .tsm-assignment-resource-dialog-actions a,
+body.tsm-task-view .tsm-assignment-resource-dialog-actions button{font-size:12px}
+
+/* User-provided perspective template for M03 assignment 3 */
+.tsm-assignment-illustration{margin:12px 0 3px;padding:8px;border:1px solid #dfe7d9;border-radius:8px;background:#f8faf6}
+.tsm-assignment-illustration img{display:block;width:100%;height:auto;max-height:560px;margin:0 auto;border-radius:4px;background:#fff;object-fit:contain;object-position:center}
+.tsm-assignment-illustration figcaption{margin-top:7px;color:#69796b;font-size:10px;line-height:1.55}
+
+/* Cross-module task references (Mxx-n; nested exercise Mxx-n-n) */
+.tsm-assignment-code-note{margin:0 0 14px;padding:8px 11px;border-left:3px solid #a6c83c;border-radius:0 6px 6px 0;background:#f7f9f1;color:#6a765e;font-size:10px;line-height:1.5}
+.tsm-assignment-code-note b{color:#536745}
+
+/* Paper-ready comparison and device-card templates for M11 classroom analysis. */
+.tsm-assignment-templates{min-width:0;margin-top:10px;padding:12px;border:1px dashed #cbd9bf;border-radius:8px;background:#f8faf6}
+.tsm-assignment-templates-heading>b{display:block;color:#536745;font-size:9px;font-weight:850;letter-spacing:.08em}
+.tsm-assignment-templates-heading>p{margin:5px 0 0;color:#657363;font-size:10px;line-height:1.55}
+.tsm-assignment-template{min-width:0;margin-top:12px;padding-top:10px;border-top:1px solid #e2eadd}
+.tsm-assignment-template h4{margin:0 0 7px;color:#334233;font:700 12px/1.4 'Space Grotesk','DM Sans',Arial,sans-serif}
+.tsm-assignment-template-table-wrap{width:100%;max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid #dfe7d9;border-radius:6px;background:#fff}
+.tsm-assignment-template-table{width:100%;min-width:760px;border-collapse:collapse;table-layout:fixed;color:#5f7057;font-size:10px;line-height:1.5}
+.tsm-assignment-template-table th,.tsm-assignment-template-table td{padding:7px 8px;border-bottom:1px solid #e8eee4;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.tsm-assignment-template-table th{background:#edf3e3;color:#4f6342;font-weight:800}
+.tsm-assignment-template-table th:first-child,.tsm-assignment-template-table td:first-child{width:34%;font-weight:700}
+.tsm-assignment-template-table tbody tr:last-child td{border-bottom:0}
+.tsm-assignment-template-table tbody td:not(:first-child){color:#88957e}
+.tsm-assignment-template-fields{display:grid;gap:0;margin:0;border:1px solid #dfe7d9;border-radius:6px;background:#fff}
+.tsm-assignment-template-fields>div{display:grid;grid-template-columns:minmax(165px,.8fr) minmax(0,1.2fr);gap:9px;padding:7px 9px;border-bottom:1px solid #e8eee4}
+.tsm-assignment-template-fields>div:last-child{border-bottom:0}
+.tsm-assignment-template-fields dt{color:#536745;font-size:10px;font-weight:750;line-height:1.5}
+.tsm-assignment-template-fields dd{min-width:0;min-height:20px;margin:0;padding:0 4px 2px;border-bottom:1px dashed #cbd9bf;color:#88957e;font-size:10px;line-height:1.5;overflow-wrap:anywhere}
+body.tsm-task-view .tsm-assignment-templates-heading>b{font-size:10px}
+body.tsm-task-view .tsm-assignment-templates-heading>p{font-size:12px;line-height:1.6}
+body.tsm-task-view .tsm-assignment-template h4{font-size:14px}
+body.tsm-task-view .tsm-assignment-template-table{font-size:12px;line-height:1.55}
+body.tsm-task-view .tsm-assignment-template-fields dt,
+body.tsm-task-view .tsm-assignment-template-fields dd{font-size:12px;line-height:1.55}
+@media(max-width:520px){
+  .tsm-assignment-template-fields>div{grid-template-columns:minmax(112px,.85fr) minmax(0,1.15fr);gap:7px;padding:7px}
+  .tsm-assignment-template-fields dt,.tsm-assignment-template-fields dd{font-size:9px}
+  body.tsm-task-view .tsm-assignment-template-fields dt,
+  body.tsm-task-view .tsm-assignment-template-fields dd{font-size:11px}
+}
+
+
+/* M14-6: interactive motor drawing that is simple to inspect and copy by hand. */
+.tsm-assignment-task--motor-diagram{grid-column:1/-1}
+.tsm-assignment-motor-diagram{margin:13px 0 16px;padding:clamp(10px,2vw,17px);border:1px solid #dce6d6;border-radius:9px;background:#fff}
+.tsm-assignment-motor-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin:0 0 11px}
+.tsm-assignment-motor-heading>div{min-width:0}
+.tsm-assignment-motor-heading>div>span,.tsm-assignment-motor-dialog-head>div>span{display:block;color:#829078;font-size:8px;font-weight:850;letter-spacing:.1em}
+.tsm-assignment-motor-heading h4{margin:4px 0;color:#3f5738;font-size:14px;line-height:1.3}
+.tsm-assignment-motor-heading p{margin:4px 0 0;color:#718073;font-size:11px;line-height:1.55}
+.tsm-assignment-motor-expand{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;flex:0 0 auto;padding:8px 12px;border:1px solid #d5e1cc;border-radius:7px;background:#f5f8ef;color:#516d38;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.tsm-assignment-motor-expand:hover{border-color:#9ebc56;background:#edf5e2}
+.tsm-assignment-motor-expand:focus-visible,.tsm-assignment-motor-parts button:focus-visible,.tsm-assignment-motor-dialog button:focus-visible{outline:3px solid #a6c83c;outline-offset:2px}
+.tsm-assignment-motor-figure{margin:0}
+.tsm-assignment-motor-art{max-width:980px;margin:0 auto;overflow:hidden;border-radius:8px;background:#0c1813}
+.tsm-assignment-motor-art .ed-dark-svg{display:block;width:100%;max-width:980px;height:auto;margin:0 auto;border-radius:8px}
+.tsm-assignment-motor-art [data-part]{cursor:pointer}
+.tsm-assignment-motor-figure figcaption{max-width:980px;margin:7px auto 0;color:#6d7c6d;font-size:10px;line-height:1.5}
+.tsm-assignment-motor-parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:11px}
+.tsm-assignment-motor-parts button{display:flex;align-items:center;gap:8px;min-width:0;min-height:40px;padding:7px 9px;border:1px solid #e0e8dc;border-radius:7px;background:#fbfcfa;color:#4c6148;text-align:left;font:inherit;font-size:11px;font-weight:750;line-height:1.35;cursor:pointer}
+.tsm-assignment-motor-parts button:hover{border-color:#b3ca8a;background:#f5f8ef}
+.tsm-assignment-motor-parts button[aria-pressed="true"]{border-color:#99b95a;background:#edf5e2;box-shadow:inset 3px 0 0 #a6c83c}
+.tsm-assignment-motor-parts button>span{display:inline-grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;background:#e8eee1;color:#526d37;font-size:10px;font-weight:900}
+.tsm-assignment-motor-parts button[aria-pressed="true"]>span{background:#a6c83c;color:#26351f}
+.tsm-assignment-motor-info{margin-top:10px;padding:11px 13px;border-left:3px solid #a6c83c;border-radius:0 7px 7px 0;background:#f4f8eb;color:#536746;font-size:11px;line-height:1.6}
+.tsm-assignment-motor-info b{color:#3f5738;font-size:12px}
+.tsm-assignment-motor-copy-tip{margin:10px 0 0;padding:10px 12px;border-radius:7px;background:#f5f7f2;color:#657363;font-size:10px;line-height:1.55}
+.tsm-assignment-motor-copy-tip b{display:block;margin-bottom:3px;color:#708838;font-size:8px;letter-spacing:.1em}
+.tsm-assignment-motor-dialog{box-sizing:border-box;width:min(1100px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:94vh;padding:0;border:1px solid #dfe7db;border-radius:12px;background:#fff;color:#29372b;box-shadow:0 25px 80px rgba(0,0,0,.38);overflow:hidden}
+.tsm-assignment-motor-dialog[open]{display:flex;flex-direction:column}
+.tsm-assignment-motor-dialog::backdrop{background:rgba(15,24,18,.78);backdrop-filter:blur(3px)}
+.tsm-assignment-motor-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:#203a2a;color:#fff}
+.tsm-assignment-motor-dialog-head h4{margin:4px 0 0;color:#fff;font:700 15px/1.3 'Space Grotesk','DM Sans',Arial,sans-serif}
+.tsm-assignment-motor-dialog-head>div>span{color:#c5dda9}
+.tsm-assignment-motor-dialog-head button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;flex:none;padding:7px 11px;border:1px solid #ffffff30;border-radius:7px;background:#ffffff12;color:#fff;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+.tsm-assignment-motor-dialog-head button:hover{background:#ffffff25}
+.tsm-assignment-motor-dialog-help{margin:0;padding:9px 14px;border-bottom:1px solid #e6ebe2;background:#f7f9f5;color:#657363;font-size:10px;line-height:1.5}
+.tsm-assignment-motor-dialog-viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px;background:#eef1eb}
+.tsm-assignment-motor-dialog-viewport .ed-dark-svg{display:block;width:100%;min-width:740px;max-width:980px;height:auto;margin:0 auto}
+.tsm-assignment-motor-dialog .tsm-assignment-motor-info{flex:none;margin:10px 12px 12px}
+.tsm-assignment-motor-fallback{margin:12px 0;padding:10px;border:1px solid #dce6d6;border-radius:8px;background:#fff}
+.tsm-assignment-motor-fallback img{display:block;width:100%;max-width:900px;height:auto;margin:auto}
+.tsm-assignment-motor-fallback figcaption{margin-top:6px;color:#6d7c6d;font-size:10px;line-height:1.5}
+@media(max-width:760px){.tsm-assignment-motor-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .tsm-assignment-motor-heading{display:grid;grid-template-columns:1fr;gap:9px}
+  .tsm-assignment-motor-expand{width:100%}
+  .tsm-assignment-motor-parts button{min-height:44px;padding:7px;font-size:10px}
+  .tsm-assignment-motor-dialog{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:96vh;border-radius:9px}
+  .tsm-assignment-motor-dialog-head{padding:10px 12px}
+  .tsm-assignment-motor-dialog-viewport{padding:7px}
+  .tsm-assignment-motor-dialog-viewport .ed-dark-svg{min-width:660px}
+}
+
+/* Optional official references and printable local sheets for module tasks. */
+.tsm-assignment-references{min-width:0;margin-top:11px;padding:11px 12px;border:1px solid #dfe7d9;border-radius:8px;background:#f8faf6}
+.tsm-assignment-references h4{margin:0 0 7px;color:#536745;font:800 9px/1.4 'DM Sans',Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.tsm-assignment-references>div{display:grid;gap:6px}
+.tsm-assignment-references a{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;padding:8px 9px;border:1px solid #e0e8dc;border-radius:6px;background:#fff;color:#46684a;font-size:10px;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+.tsm-assignment-references a:hover{border-color:#a8bda9;background:#f4f8f2}
+.tsm-assignment-references a span{flex:none;color:#829181}
+.tsm-assignment-references small{display:block;margin:-3px 2px 2px;color:#738075;font-size:9px;line-height:1.45}
+body.tsm-task-view .tsm-assignment-references h4{font-size:10px}
+body.tsm-task-view .tsm-assignment-references a{font-size:12px}

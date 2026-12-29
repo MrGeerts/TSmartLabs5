@@ -1,0 +1,70 @@
+TSmartLabs — online plaatsen
+
+Dit pakket bevat de volledige statische website, inclusief modules, afbeeldingen,
+scripts, lettertypen en de cursusbestanden die vanuit de modules worden geopend.
+
+1. Pak het ZIP-bestand volledig uit op je computer.
+2. Upload de INHOUD van de uitgepakte map naar de webroot van je hosting,
+   bijvoorbeeld public_html, www of de door je host aangewezen publicatiemap.
+3. Behoud alle bestandsnamen en de volledige mappenstructuur, in het bijzonder
+   de map assets. Het bestand index.html moet rechtstreeks in de webroot staan.
+4. Open je website via de domeinnaam en controleer enkele modules en afbeeldingen.
+
+Bij sommige hostingdiensten kun je een ZIP rechtstreeks uploaden en uitpakken;
+bij andere moet je de uitgepakte bestanden uploaden. Volg de werkwijze van je host.
+
+De website heeft geen eigen serverdatabase of gebruikersaccounts nodig. Opgeslagen
+voortgang en lokale instellingen staan in de browser van de gebruiker en worden
+niet automatisch gesynchroniseerd tussen toestellen of browsers.
+
+Het pakket bevat ook PDF's en afbeeldingen. Controleer voor openbare publicatie
+of je toestemming hebt om alle meegeleverde cursus- en bronbestanden online te delen.
+
+OP EEN SMARTPHONE ZONDER HOSTINGDIENST
+
+Mogelijkheid 1 — via je eigen computer en wifi:
+1. Pak de volledige ZIP uit op de computer. Bewaar de volledige mapstructuur.
+2. Installeer Python indien nodig. Open een terminal in de map die index.html bevat.
+3. Start op Windows:  py -m http.server 8000 --bind 0.0.0.0
+   Start op macOS/Linux:  python3 -m http.server 8000 --bind 0.0.0.0
+4. Zoek het lokale IPv4-adres van de computer op (Windows: ipconfig;
+   macOS/Linux: via de netwerkinstellingen). Het ziet er vaak uit als 192.168.x.x.
+5. Verbind smartphone en computer met hetzelfde vertrouwde wifi-netwerk. Open op
+   de telefoon http://HET-LOKALE-IPV4-ADRES:8000/ (vervang de tekst door het adres).
+6. Laat de computer en terminal aanstaan tijdens gebruik. Stop met Ctrl+C.
+
+Dit is geen online hosting, maar een tijdelijke, onbeveiligde lokale webserver.
+Andere toestellen op hetzelfde netwerk kunnen er mogelijk bij; gebruik alleen een
+vertrouwd netwerk, open geen routerpoorten en deel geen persoonlijke informatie.
+Een firewall of netwerk met cliëntisolatie kan verbinding blokkeren. De website is
+via deze methode niet bereikbaar als de computer/server is uitgeschakeld.
+
+Mogelijkheid 2 — bestanden rechtstreeks op de telefoon:
+Pak de volledige ZIP uit en open index.html met een app die lokale HTML met
+JavaScript en bijhorende bestanden ondersteunt. Of dat lukt verschilt sterk per
+telefoon en app: de standaard bestandsvoorvertoning is geen volwaardige browser.
+Bestanden, voortgang, PDF's of interactieve onderdelen kunnen worden geblokkeerd.
+Deze methode is niet op een fysieke Android- of iPhone getest. Een lokale
+webserver-app op de telefoon kan nodig zijn en werkt per app anders.
+
+Externe links naar producenten of bronnen hebben internet nodig. De bestanden
+van de cursussen en de meeste benodigde middelen zitten in de map assets.
+Voortgang is afhankelijk van browser, lokaal adres en instellingen; ze wordt niet
+vanzelf uitgewisseld tussen bestanden, wifi-webserver en toestellen.
+
+LIVE BEKIJKEN IN ARENA
+
+Open de live preview met de naam ‘TSmartLabs — live website’. De preview start
+normaal op het dashboard; de tegel M18 opent Digitale meterkast. Afhankelijk
+van de preview kan een eerder bezochte pagina onthouden worden. Gebruik dan
+‘Terug naar dashboard’ in de module.
+Bestaande voortgang blijft op hetzelfde adres in dezelfde browser bewaard.
+Tijdens het bouwen worden wijzigingen normaal automatisch ingeladen. Als je in
+het midden van een invulveld werkt of een dialoog open hebt, wordt verversen
+uitgesteld. Niet-opgeslagen invoer en een simulatiestand kunnen bij verversen
+verloren gaan. De server moet actief zijn; deze preview is geen permanente hosting.
+
+De losse HTML-bestandsvoorvertoning van Arena kan de bijhorende CSS, scripts en
+andere bestanden niet betrouwbaar openen. Gebruik de live preview, of pak de
+volledige ZIP uit en open index.html in een echte browser. Beide manieren bewaren
+voortgang apart. Om te publiceren moet de volledige ZIP worden uitgepakt.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">1 · Maak van elke tekening een losse PDF</text>
+
+<rect x="54" y="150" width="225" height="185" rx="12" fill="#fbfcfa" stroke="#dfe7dc" stroke-width="2"/>
+<text x="166" y="181" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#43583f">EPLAN · ÉÉN PAGINA</text>
+<rect x="79" y="199" width="175" height="42" rx="6" fill="#e6effa" stroke="#7e9bbf" stroke-width="2"/><text x="166" y="226" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#344b62">01  Overzicht</text>
+<text x="166" y="272" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#68786b">Ctrl + P → PDF-printer</text>
+<text x="166" y="303" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#68786b">Herhaal voor elke pagina</text>
+<path d="M302 245h90" stroke="#d85b5b" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="422" y="144" width="484" height="196" rx="12" fill="#f9fbf8" stroke="#dfe7dc" stroke-width="2"/>
+<text x="664" y="176" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#43583f">APARTE PDF-BESTANDEN</text>
+<rect x="453" y="200" width="124" height="96" rx="9" fill="#fff" stroke="#d7e1d3"/><path d="M490 217h51v42h-51z" fill="#fdeeee" stroke="#d85b5b" stroke-width="2"/><text x="515" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#bd4c4c">PDF</text><text x="515" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#566756">Tekening_01</text>
+<rect x="599" y="200" width="124" height="96" rx="9" fill="#fff" stroke="#d7e1d3"/><path d="M636 217h51v42h-51z" fill="#fdeeee" stroke="#d85b5b" stroke-width="2"/><text x="661" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#bd4c4c">PDF</text><text x="661" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#566756">Tekening_02</text>
+<rect x="745" y="200" width="124" height="96" rx="9" fill="#fff" stroke="#d7e1d3"/><path d="M782 217h51v42h-51z" fill="#fdeeee" stroke="#d85b5b" stroke-width="2"/><text x="807" y="246" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#bd4c4c">PDF</text><text x="807" y="280" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#566756">Tekening_03</text>
+<text x="664" y="325" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#68786b">Bewaar alle bestanden in dezelfde map.</text>
+</svg>

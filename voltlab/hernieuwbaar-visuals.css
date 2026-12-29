@@ -1,0 +1,259 @@
+/* Module 19 · bespoke interactive visual system */
+.m19-viz-shell{--viz-ink:#24372e;--viz-muted:#6c7c70;--viz-green:#789c55;min-width:0;overflow:hidden;border:1px solid #dce7dc;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(31,54,39,.07)}
+.m19-viz-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:21px 23px 17px}
+.m19-viz-eyebrow{display:block;margin-bottom:6px;color:#77966a;font-size:9px;font-weight:900;letter-spacing:.15em}
+.m19-viz-heading h3{margin:0 0 6px;color:#2b3f32;font-size:18px;letter-spacing:-.035em;line-height:1.2}
+.m19-viz-heading p{max-width:620px;margin:0;color:#718074;font-size:11px;line-height:1.6}
+.m19-live-chip,.m19-viz-index{display:inline-flex;align-items:center;gap:7px;flex:none;padding:7px 9px;border:1px solid #e4ebe1;border-radius:999px;background:#f8fbf5;color:#71816d;font-size:8px;font-weight:900;letter-spacing:.1em;white-space:nowrap}
+.m19-live-chip i{width:7px;height:7px;border-radius:50%;background:#77aa61;box-shadow:0 0 0 4px #e5f1df;animation:m19LivePulse 2.2s ease-in-out infinite}
+.m19-viz-index{font:800 10px 'Space Grotesk',Arial,sans-serif;letter-spacing:0}
+.m19-viz-index i{color:#b0bcae;font-style:normal}
+.m19-viz-footnote{margin:0;padding:11px 20px 14px;border-top:1px solid #edf1eb;color:#89958a;font-size:9px;line-height:1.55}
+.m19-viz-footnote b{color:#526c4b}
+.m19-energy-lab{background:#fff}
+.m19-energy-lab .m19-viz-heading{padding-bottom:15px}
+.m19-energy-layout{display:grid;grid-template-columns:1fr;gap:13px;padding:0 16px 15px}
+.m19-energy-canvas{min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-color:#819b89 #24483d;scrollbar-width:thin;border:1px solid #d5e2d7;border-radius:13px;background:#17342d}
+.m19-energy-canvas:focus-visible,.m19-solar-stage:focus-visible,.m19-wind-visual:focus-visible,.m19-battery-scene:focus-visible,.m19-charge-scene:focus-visible{outline:3px solid #83a95c;outline-offset:3px}
+.m19-energy-canvas-head{display:flex;justify-content:space-between;gap:10px;padding:10px 13px;border-bottom:1px solid #ffffff18;color:#c5d6c7;font-size:8px;font-weight:900;letter-spacing:.11em}
+.m19-energy-canvas-head span:last-child{color:#94aa9d;font-size:8px;font-weight:650;letter-spacing:0}
+.m19-energy-svg{display:block;width:100%;height:auto;min-width:600px}
+.m19-svg-overline{fill:#b4c9b8;font:800 9px 'DM Sans',Arial,sans-serif;letter-spacing:1.3px}
+.m19-svg-title{fill:#eff6e9;font:700 15px 'Space Grotesk',Arial,sans-serif;letter-spacing:-.3px}
+.m19-svg-status{fill:#d2e3c6;font:700 10px 'DM Sans',Arial,sans-serif}
+.m19-svg-tiny{fill:#a6b9aa;font:600 8px 'DM Sans',Arial,sans-serif}
+.m19-node-card{fill:#24433a;stroke:#4f6d5d;stroke-width:1.4}
+.m19-sun-disc{fill:#f2c66c;filter:drop-shadow(0 0 10px #f2c66c77)}
+.m19-sun-rays{fill:none;stroke:#eac874;stroke-width:2.4;stroke-linecap:round}
+.m19-turbine-mast{fill:#d6e3d1;stroke:#e6efe0;stroke-width:1.5}
+.m19-turbine-blade{fill:#b9d8bd;stroke:#eff8e9;stroke-width:1.4;stroke-linejoin:round}
+.m19-turbine-hub{fill:#f1d075;stroke:#fff3c8;stroke-width:2}
+#m19EnergyRotor{transform-box:fill-box;transform-origin:center;animation:m19RotorSpin var(--m19-energy-spin,2.8s) linear infinite}
+.m19-home-shell{fill:#2e5144;stroke:#668473;stroke-width:1.6}
+.m19-home-core{fill:#f1d176;opacity:.1;filter:url(#m19EnergyGlow);transition:opacity .35s}
+.m19-home-core.is-live{opacity:.22}
+.m19-home-label{fill:#2e4739;font:900 9px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-home-status{fill:#e8f1e3;font:700 9px 'DM Sans',Arial,sans-serif}
+.m19-battery-case{fill:#182f2b;stroke:#b8d59a;stroke-width:1.6}
+.m19-battery-cap-svg{fill:#b8d59a}
+.m19-batt-cell{fill:url(#m19BatteryFillGrad);opacity:.9}
+.m19-charger-box{fill:#dce9d6;stroke:#a6c29b;stroke-width:1.5}
+.m19-charger-mark{fill:none;stroke:#5c8d56;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.m19-charger-cable{fill:none;stroke:#d7e3d1;stroke-width:3;stroke-linecap:round}
+.m19-car-shape{fill:#9dc5b1;stroke:#d8efdd;stroke-width:1.4}
+.m19-car-wheel{fill:#152a26;stroke:#a6c9b4;stroke-width:2}
+.m19-grid-card{fill:#233e38}
+.m19-grid-icon{fill:none;stroke:#b5cdbd;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+.m19-energy-path{fill:none;stroke-width:6;stroke-linecap:round;stroke-dasharray:1 14;stroke-dashoffset:0;opacity:0;transition:opacity .3s,stroke-width .25s;filter:url(#m19EnergyGlow)}
+.m19-energy-path.is-active{opacity:calc(.25 + var(--flow-strength,1)*.75);animation:m19DashFlow 1.15s linear infinite}
+.m19-energy-path.pv{stroke:#f1c96f}.m19-energy-path.wind{stroke:#8bd4bc}.m19-energy-path.battery{stroke:#b9e27a}.m19-energy-path.ev{stroke:#eabf7d}.m19-energy-path.grid{stroke:#9db9ed}
+.m19-energy-path.reverse{animation-direction:reverse}
+.m19-energy-legend{display:flex;flex-wrap:wrap;gap:9px 15px;padding:10px 13px;border-top:1px solid #ffffff18;color:#c5d2c6;font-size:8px;font-weight:700}
+.m19-energy-legend span{display:inline-flex;align-items:center;gap:5px}.m19-energy-legend i{width:7px;height:7px;border-radius:50%;background:#fff}.m19-energy-legend i.pv{background:#f1c96f}.m19-energy-legend i.wind{background:#8bd4bc}.m19-energy-legend i.battery{background:#b9e27a}.m19-energy-legend i.grid{background:#9db9ed}.m19-energy-legend i.ev{background:#eabf7d}
+.m19-energy-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:11px;min-width:0;padding:13px;border:1px solid #e4ece2;border-radius:13px;background:linear-gradient(160deg,#f8fbf6,#f2f7f0)}
+.m19-energy-controls>.m19-control-block,.m19-energy-toggles,.m19-energy-readout{grid-column:1/-1}
+.m19-control-block{display:grid;gap:7px}
+.m19-control-label{display:block;color:#849281;font-size:8px;font-weight:900;letter-spacing:.12em}
+.m19-scenario-buttons{display:grid;gap:5px}
+.m19-scenario-buttons button{display:flex;align-items:center;gap:8px;padding:8px 9px;border:1px solid #e2e9df;border-radius:7px;background:#fff;color:#526251;font:700 9px 'DM Sans',Arial,sans-serif;text-align:left;transition:background .2s,border-color .2s,transform .2s}
+.m19-scenario-buttons button::before{content:'';width:8px;height:8px;flex:none;border:1.5px solid #aebbac;border-radius:50%;background:#fff}
+.m19-scenario-buttons button:hover{border-color:#adc2a4;transform:translateX(2px)}
+.m19-scenario-buttons button[aria-pressed="true"]{border-color:#8eaa78;background:#eef5e9;color:#39573d}
+.m19-scenario-buttons button[aria-pressed="true"]::before{border:2px solid #72984d;background:#9bc16a;box-shadow:0 0 0 3px #dcebd0}
+.m19-range-control{display:grid;gap:5px}
+.m19-range-control label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#435443;font-size:9px;font-weight:750}
+.m19-range-control label span{display:inline-flex;align-items:center;gap:6px}.m19-range-control label b{color:#71865c;font-size:9px;text-transform:capitalize}
+.m19-range-control label i{width:7px;height:7px;border-radius:50%;background:#e2b55b}.m19-range-control label .wind-dot{background:#69a895}.m19-range-control label .home-dot{background:#839abf}
+.m19-range-control input[type=range],.m19-solar-controls input[type=range],.m19-charge-availability input[type=range],.m19-wind-controls-rich input[type=range]{width:100%;margin:0;accent-color:#789b55;cursor:pointer}
+.m19-energy-toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.m19-energy-toggles button{display:flex;align-items:center;justify-content:flex-start;gap:6px;min-width:0;padding:8px 7px;border:1px solid #dfe8dc;border-radius:7px;background:#fff;color:#647064;font:700 8px 'DM Sans',Arial,sans-serif;text-align:left}
+.m19-energy-toggles button[aria-pressed="true"]{border-color:#99b483;background:#f0f6eb;color:#3d5c40}
+.m19-toggle-mark{display:grid;place-items:center;width:15px;height:15px;flex:none;border:1px solid #c5d0c2;border-radius:4px;background:#f7f9f5;color:transparent;font-size:9px}
+.m19-energy-toggles button[aria-pressed="true"] .m19-toggle-mark{border-color:#72954e;background:#789b55;color:#fff}
+.m19-energy-readout{padding:10px 11px;border:1px solid #e0e9dc;border-radius:8px;background:#fff}
+.m19-energy-readout b{display:block;margin:5px 0 4px;color:#3a583d;font:700 12px 'Space Grotesk',Arial,sans-serif;line-height:1.35}
+.m19-energy-readout p{margin:0;color:#68766b;font-size:9px;line-height:1.55}
+.m19-energy-lab>.m19-viz-footnote{background:#fbfcfa}
+.m19-solar-stage,.m19-wind-visual,.m19-battery-scene,.m19-charge-scene{position:relative;overflow-x:auto;overflow-y:hidden;margin:0 16px;border:1px solid #e0e9e2;border-radius:13px;background:#f4f8f4;scrollbar-color:#a8b99f #eaf0e8;scrollbar-width:thin}
+.m19-solar-stage svg,.m19-wind-visual svg,.m19-battery-scene svg,.m19-charge-scene svg{display:block;width:100%;height:auto;min-width:680px}
+.m19-solar-rays{fill:none;stroke:#d8a940;stroke-width:3;stroke-linecap:round}
+.m19-solar-svg-label{fill:#74877a;font:900 10px 'DM Sans',Arial,sans-serif;letter-spacing:1.2px}
+.m19-solar-svg-tiny{fill:#89998d;font:600 9px 'DM Sans',Arial,sans-serif}
+.m19-solar-kicker{fill:#829483;font:900 9px 'DM Sans',Arial,sans-serif;letter-spacing:1.1px}
+.m19-solar-heading{fill:#344b3a;font:800 17px 'Space Grotesk',Arial,sans-serif}
+.m19-cell-small{fill:#edf6e8;font:700 10px 'DM Sans',Arial,sans-serif}
+.m19-cell-caption{fill:#56685b;font:700 10px 'DM Sans',Arial,sans-serif}
+.m19-solar-beam{fill:none;stroke:#e8bd5b;stroke-width:4;stroke-dasharray:10 11;stroke-linecap:round;animation:m19DashFlow 1.7s linear infinite;opacity:calc(.25 + var(--m19-solar-intensity,.78)*.75);transition:opacity .25s}
+.m19-solar-beam.is-dim{opacity:.16}
+.m19-photon{fill:#ffe38a;filter:drop-shadow(0 0 5px #efc650);animation:m19PhotonDrift 2.6s ease-in-out infinite alternate}
+.m19-photon.delay1{animation-delay:.4s}.m19-photon.delay2{animation-delay:.8s}
+.m19-solar-current{fill:none;stroke:#79ae70;stroke-width:5;stroke-linecap:round;stroke-dasharray:4 11;opacity:0;transition:opacity .3s;animation:m19DashFlow 1s linear infinite}
+.m19-solar-wire{fill:none;stroke:#718f7e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.m19-solar-current.is-active{opacity:.95}
+.m19-cell-field{stroke:#bdd888;stroke-width:2;stroke-dasharray:5 6;opacity:.75;animation:m19DashFlow 2s linear infinite}
+.m19-electron{fill:#ffdc73;stroke:#fff1be;stroke-width:2;filter:url(#m19SolarGlow);animation:m19ElectronFlow 2.8s linear infinite}
+.m19-electron.e2{animation-delay:.7s}.m19-electron.e3{animation-delay:1.3s}
+.m19-inverter-label{fill:#e7f0e1;font:900 10px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-inverter-small{fill:#bad5ad;font:800 11px 'DM Sans',Arial,sans-serif}
+.m19-wave-form{fill:none;stroke:#c4e086;stroke-width:3;stroke-linecap:round;filter:url(#m19SolarGlow)}
+.m19-solar-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 14px;align-items:center;margin:12px 16px 0;padding:13px 15px;border:1px solid #e5ece3;border-radius:11px;background:#f9fbf8}
+.m19-solar-controls label,.m19-charge-availability label{display:flex;justify-content:space-between;align-items:center;gap:12px;grid-column:1/-1;color:#405441;font-size:10px}
+.m19-solar-controls label span,.m19-charge-availability label span{display:grid;gap:3px}
+.m19-solar-controls label small,.m19-charge-availability label small{color:#7b897c;font-size:9px;font-weight:500}
+.m19-solar-controls label strong,.m19-charge-availability label strong{color:#63834e;font-size:10px}
+.m19-solar-controls input[type=range]{grid-column:1/-1}
+.m19-solar-meter{grid-column:1/-1;height:8px;overflow:hidden;border-radius:99px;background:#e4ebe0}
+.m19-solar-meter i{display:block;width:78%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#e6c16d,#78a45c);transition:width .25s}
+.m19-shade-button{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #dfe8db;border-radius:7px;background:#fff;color:#596958;font:700 9px 'DM Sans',Arial,sans-serif}
+.m19-shade-button span{color:#c19c4e;font-size:14px}.m19-shade-button[aria-pressed="true"]{border-color:#d7c58d;background:#fbf6e6;color:#735e30}
+.m19-solar-controls>p{grid-column:1/-1;margin:0;color:#677669;font-size:9px;line-height:1.5}
+.m19-solar-lab.is-shaded .m19-solar-roof{filter:saturate(.55) brightness(.86)}
+.m19-solar-lab.is-shaded .m19-photon{opacity:.3}
+.m19-solar-lab.is-shaded .m19-electron{animation-duration:5s;opacity:.6}
+.m19-wind-visual{background:#e9f2ed}
+.m19-wind-air{fill:none;stroke:#89b3a1;stroke-width:3;stroke-linecap:round;stroke-dasharray:16 12;animation:m19DashFlow 2.2s linear infinite}
+.m19-wind-blade{fill:#f4f7ec;stroke:#6f9380;stroke-width:2;stroke-linejoin:round}
+#m19WindRotor,#m19GeneratorMagnet{transform-box:fill-box;transform-origin:center;animation:m19RotorSpin var(--m19-wind-spin,2.2s) linear infinite}
+.m19-wind-hub{fill:#eac96f;stroke:#fff7d9;stroke-width:2}
+.m19-wind-shaft{fill:none;stroke:#78958a;stroke-width:8;stroke-linecap:round}
+.m19-wind-shaft-dash{stroke:#f4c86c;stroke-width:3;stroke-dasharray:7 12;animation:m19DashFlow 1s linear infinite}
+.m19-gen-overline{fill:#a8c9b2;font:900 9px 'DM Sans',Arial,sans-serif;letter-spacing:1.5px}
+.m19-stator-coil{fill:none;stroke:#536d5d;stroke-width:17;stroke-linecap:round;opacity:.9}
+.m19-coil-highlight{fill:none;stroke:url(#m19Copper);stroke-width:9;stroke-linecap:round;filter:url(#m19GenGlow)}
+.m19-flux-line{fill:none;stroke:#75c9cc;stroke-width:2.5;stroke-dasharray:5 8;opacity:0}
+.m19-flux-line.is-active{opacity:.9;animation:m19DashFlow .7s linear infinite}
+.m19-magnet-n{fill:#d97967;stroke:#f4b4a4;stroke-width:2}.m19-magnet-s{fill:#658dcc;stroke:#afc7ef;stroke-width:2}
+.m19-magnet-letter{fill:#fff;font:900 15px 'Space Grotesk',Arial,sans-serif}
+.m19-magnet-axis{fill:#f0d37a;stroke:#fff0c4;stroke-width:2}
+.m19-coil-label{fill:#e7d0a8;font:900 9px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-gen-label{fill:#bed3bc;font:800 9px 'DM Sans',Arial,sans-serif;letter-spacing:1.15px}
+.m19-gen-wire{fill:none;stroke:#9bc2a0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.m19-output-card{fill:#25463d;stroke:#5b7d68;stroke-width:1.5}
+.m19-ac-wave{fill:none;stroke:#d4eb8a;stroke-width:2.7;stroke-linecap:round;filter:url(#m19GenGlow)}
+.m19-gen-output-label{fill:#cfdfc5;font:800 8px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-wind-svg-caption{fill:#546e5f;font:900 10px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-wind-controls-rich{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,1fr) minmax(180px,.9fr);align-items:center;gap:12px;margin:13px 16px 0;padding:13px 15px;border:1px solid #e3ebe2;border-radius:11px;background:#f8fbf7}
+.m19-wind-control-copy label{display:block;color:#405441;font-size:10px;font-weight:850}
+.m19-wind-control-copy p{margin:4px 0 0;color:#778579;font-size:9px;line-height:1.45}
+.m19-wind-readout{display:grid;gap:5px}
+.m19-wind-readout #m19WindLevel{color:#4b694c;font-size:9px;font-weight:850}
+.m19-wind-controls-rich>#m19WindExplanation{margin:0;color:#677669;font-size:9px;line-height:1.55}
+.m19-generator-principle{display:flex;align-items:center;gap:12px;margin:12px 16px 0;padding:12px 14px;border:1px solid #e5ece4;border-radius:10px;background:#f6f9f3}
+.m19-generator-principle p{margin:0;color:#647365;font-size:10px;line-height:1.6}
+.m19-generator-principle b{color:#3c573d}
+.m19-generator-principle .m19-principle-icon{background:#ebf2e4;color:#587947}
+.m19-viz-shell.m19-battery-demo{display:block;grid-template-columns:none;gap:0;padding:0;border-radius:16px;background:#fff}
+.m19-battery-scene svg{min-width:640px}
+.m19-battery-route{fill:none;stroke:#81aa6c;stroke-width:6;stroke-linecap:round;stroke-dasharray:2 14;opacity:0}
+.m19-battery-route.is-active{opacity:.95;animation:m19DashFlow 1s linear infinite}
+.m19-battery-route.discharge-path{stroke:#8aaf8b;animation-direction:reverse}
+.m19-batt-kicker{fill:#8a9a87;font:900 8px 'DM Sans',Arial,sans-serif;letter-spacing:1.3px}
+.m19-batt-node-title{fill:#344b38;font:800 14px 'Space Grotesk',Arial,sans-serif}
+.m19-batt-state{fill:#718372;font:800 8px 'DM Sans',Arial,sans-serif;letter-spacing:.8px}
+.m19-pack-shell{fill:#25473a;stroke:#789c73;stroke-width:2}
+.m19-pack-cap{fill:#7f9f71}
+.m19-pack-cells rect{fill:url(#m19CellFill);opacity:.34;transition:opacity .3s,filter .3s}
+.m19-battery-demo.is-day .m19-pack-cells rect:nth-child(-n+4),.m19-battery-demo.is-evening .m19-pack-cells rect:nth-child(-n+2){opacity:1;filter:drop-shadow(0 0 4px #a9d777)}
+.m19-battery-dashboard{display:grid;grid-template-columns:120px minmax(0,1fr) 160px;gap:14px;align-items:center;margin:13px 16px 0;padding:13px;border:1px solid #e5ece3;border-radius:11px;background:#fbfcfa}
+.m19-battery-gauge{display:grid;justify-items:center;gap:5px}
+.m19-battery-gauge .m19-battery-body{position:relative;width:66px;height:89px;overflow:hidden;border:3px solid #6f8b6b;border-radius:12px;background:linear-gradient(145deg,#fff,#f0f5ed);box-shadow:inset 0 0 0 4px #f7f9f5}
+.m19-battery-gauge .m19-battery-cap{width:20px;height:7px;border-radius:4px 4px 0 0;background:#789471}
+.m19-battery-gauge .m19-battery-body i{position:absolute;right:4px;bottom:4px;left:4px;height:76%;border-radius:5px;background:linear-gradient(0deg,#72a95c,#c3dc80);transition:height .4s cubic-bezier(.2,.7,.25,1)}
+.m19-battery-gauge-mark{position:absolute;inset:auto 2px 11px;color:#35513b;font-size:6px;font-weight:900;line-height:1.2;text-align:center;letter-spacing:.05em}
+.m19-battery-gauge>b{color:#607458;font-size:8px;text-align:center}
+.m19-battery-copy{min-width:0}.m19-battery-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.m19-battery-options button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px;border:1px solid #dfe8dc;border-radius:8px;background:#fff;color:#586757;font:750 9px 'DM Sans',Arial,sans-serif}
+.m19-battery-options button span{color:#a88b4d;font-size:14px}
+.m19-battery-options button[aria-pressed="true"]{border-color:#8eab76;background:#eff5e8;color:#3f5d40;box-shadow:0 0 0 2px #e6efdd}
+.m19-battery-status{display:flex;align-items:flex-start;gap:8px;padding:9px 10px;border-radius:8px;background:#fff}
+.m19-battery-status-light{width:7px;height:7px;flex:none;margin-top:4px;border-radius:50%;background:#95b76b;box-shadow:0 0 0 3px #eef5e5}
+.m19-battery-status p{margin:0;color:#687568;font-size:9px;line-height:1.55}
+.m19-battery-metric{display:grid;grid-template-columns:32px 1fr;gap:4px 7px;align-items:baseline;padding-left:13px;border-left:1px solid #e1e9df}
+.m19-battery-metric span{grid-column:1/-1;color:#879384;font-size:7px;font-weight:900;letter-spacing:.1em}
+.m19-battery-metric b{color:#557447;font:800 11px 'Space Grotesk',Arial,sans-serif}
+.m19-battery-metric small{color:#7a867a;font-size:8px;line-height:1.35}
+.m19-charge-scene svg{min-width:660px}
+.m19-charge-flow{fill:none;stroke-width:7;stroke-linecap:round;stroke-dasharray:2 15;opacity:0}
+.m19-charge-flow.is-active{opacity:.95;animation:m19DashFlow .9s linear infinite}
+.m19-charge-flow.pv{stroke:#d8a94e}.m19-charge-flow.grid{stroke:#7999c3;animation-direction:reverse}.m19-charge-flow.car{stroke:#72aa70}
+.m19-charge-overline{fill:#849385;font:900 8px 'DM Sans',Arial,sans-serif;letter-spacing:1px}
+.m19-charge-title{fill:#3d5843;font:800 12px 'Space Grotesk',Arial,sans-serif}
+.m19-charge-small{fill:#778579;font:650 8px 'DM Sans',Arial,sans-serif}
+.m19-charge-cable{fill:none;stroke:#b5c4b5;stroke-width:4;stroke-linecap:round}
+.m19-charge-stage-labels text{fill:#87968a;font:800 8px 'DM Sans',Arial,sans-serif;letter-spacing:.6px}
+.m19-charge-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:12px;margin:13px 16px 0}
+.m19-charge-connection,.m19-charge-availability{min-width:0;padding:12px 13px;border:1px solid #e3ebe1;border-radius:10px;background:#f9fbf8}
+.m19-charge-connection>button{display:flex;align-items:center;gap:8px;padding:0;border:0;background:transparent;color:#415943;font:800 10px 'DM Sans',Arial,sans-serif}
+.m19-plug-state-dot{width:10px;height:10px;border:2px solid #9daa99;border-radius:50%;background:#fff}
+.m19-charge-connection>button[aria-pressed="true"] .m19-plug-state-dot{border-color:#729857;background:#a3c875;box-shadow:0 0 0 4px #e5f0dd}
+.m19-charge-connection p{margin:9px 0 0;color:#69776b;font-size:9px;line-height:1.55}
+.m19-charge-availability{display:grid;gap:9px}
+.m19-charge-availability label{grid-column:auto;font-size:9px}
+.m19-charge-availability input[type=range]{grid-column:auto}
+.m19-shade-button:focus-visible,.m19-scenario-buttons button:focus-visible,.m19-energy-toggles button:focus-visible,.m19-battery-options button:focus-visible,.m19-charge-connection>button:focus-visible{outline:3px solid #82a95d;outline-offset:2px}
+@keyframes m19DashFlow{to{stroke-dashoffset:-48}}
+@keyframes m19LivePulse{50%{box-shadow:0 0 0 7px #e5f1df;opacity:.65}}
+@keyframes m19PhotonDrift{to{transform:translate(34px,20px);opacity:.35}}
+@keyframes m19ElectronFlow{0%{transform:translateX(0);opacity:.3}30%{opacity:1}100%{transform:translateX(35px);opacity:.2}}
+@media(max-width:900px){
+  .m19-energy-layout{grid-template-columns:1fr}
+  .m19-energy-controls{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+  .m19-energy-controls>.m19-control-block{grid-column:1/-1}
+  .m19-scenario-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .m19-scenario-buttons button{justify-content:center;min-height:38px;padding:7px 6px;text-align:center}
+  .m19-scenario-buttons button::before{display:none}
+  .m19-energy-toggles,.m19-energy-readout{grid-column:span 3}
+  .m19-wind-controls-rich{grid-template-columns:1fr 1fr}
+  .m19-wind-controls-rich>#m19WindExplanation{grid-column:1/-1}
+  .m19-battery-dashboard{grid-template-columns:100px minmax(0,1fr)}
+  .m19-battery-metric{grid-column:1/-1;grid-template-columns:40px 1fr 40px 1fr;padding:9px 0 0;border-top:1px solid #e1e9df;border-left:0}
+  .m19-battery-metric span{grid-column:1/-1}
+}
+@media(max-width:600px){
+  .m19-viz-heading{padding:16px 15px 13px;gap:8px}
+  .m19-viz-heading h3{font-size:16px}
+  .m19-viz-heading p{font-size:10px}
+  .m19-live-chip{padding:6px 7px;font-size:7px}
+  .m19-energy-layout{padding:0 10px 11px;gap:9px}
+  .m19-energy-svg{min-width:760px}
+  .m19-energy-controls{grid-template-columns:1fr 1fr;padding:10px;gap:9px}
+  .m19-energy-controls>.m19-control-block{grid-column:1/-1}
+  .m19-scenario-buttons button{font-size:8px}
+  .m19-energy-toggles,.m19-energy-readout{grid-column:1/-1}
+  .m19-range-control label{font-size:8px}
+  .m19-energy-toggles button{font-size:8px}
+  .m19-solar-stage,.m19-wind-visual,.m19-battery-scene,.m19-charge-scene{margin:0 10px}
+  .m19-solar-stage svg,.m19-wind-visual svg,.m19-battery-scene svg,.m19-charge-scene svg{min-width:700px}
+  .m19-solar-controls{margin:10px 10px 0;padding:11px;grid-template-columns:1fr auto}
+  .m19-wind-controls-rich{margin:10px 10px 0;padding:11px;grid-template-columns:1fr}
+  .m19-wind-controls-rich>#m19WindExplanation{grid-column:auto}
+  .m19-generator-principle{margin:10px 10px 0;padding:10px}
+  .m19-battery-dashboard{grid-template-columns:75px minmax(0,1fr);gap:9px;margin:10px 10px 0;padding:10px}
+  .m19-battery-gauge .m19-battery-body{width:55px;height:76px}
+  .m19-battery-options{grid-template-columns:1fr}
+  .m19-battery-options button{min-height:31px}
+  .m19-battery-metric{grid-template-columns:30px minmax(0,1fr) 30px minmax(0,1fr);gap:4px;padding-top:8px}
+  .m19-charge-controls{grid-template-columns:1fr;margin:10px 10px 0;gap:8px}
+  .m19-viz-footnote{padding:9px 12px 11px;font-size:8px}
+  .m19-energy-canvas-head{padding:8px 10px;font-size:7px}
+  .m19-energy-legend{gap:7px 11px;padding:9px 10px}
+}
+@media(max-width:380px){
+  .m19-viz-index{font-size:8px;padding:6px 7px}
+  .m19-energy-controls{grid-template-columns:1fr}
+  .m19-energy-toggles,.m19-energy-readout{grid-column:auto}
+  .m19-range-control{grid-template-columns:1fr}
+  .m19-battery-dashboard{grid-template-columns:1fr}
+  .m19-battery-gauge{display:flex;justify-content:center;align-items:center;gap:9px}
+  .m19-battery-gauge .m19-battery-cap{display:none}
+  .m19-battery-gauge .m19-battery-body{width:76px;height:60px}
+  .m19-battery-metric{grid-template-columns:35px minmax(0,1fr) 35px minmax(0,1fr)}
+  .m19-viz-heading h3{font-size:15px}
+}
+@media(max-width:600px){
+  .m19-energy-canvas::after,.m19-solar-stage::after,.m19-wind-visual::after,.m19-battery-scene::after,.m19-charge-scene::after{display:block;padding:6px 10px;background:#eef4ed;color:#728172;content:'↔ Schuif om de hele visualisatie te bekijken';font-size:8px;font-weight:750;letter-spacing:.02em}
+}
+@media(prefers-reduced-motion:reduce){
+  .m19-live-chip i,.m19-energy-path,.m19-photon,.m19-solar-beam,.m19-cell-field,.m19-electron,.m19-wind-air,#m19WindRotor,#m19GeneratorMagnet,#m19EnergyRotor,.m19-wind-shaft-dash,.m19-flux-line,.m19-battery-route,.m19-charge-flow{animation:none!important;transition:none!important}
+  .m19-energy-path.is-active,.m19-solar-current.is-active,.m19-battery-route.is-active,.m19-charge-flow.is-active{stroke-dasharray:8 9;opacity:.95}
+}

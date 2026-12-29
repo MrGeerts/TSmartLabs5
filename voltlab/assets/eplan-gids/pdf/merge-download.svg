@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">6 · Download en controleer één PDF</text>
+
+<rect x="86" y="137" width="286" height="214" rx="14" fill="#f9fbf8" stroke="#dfe7dc" stroke-width="2"/>
+<path d="M179 167h98l35 35v112H179z" fill="#fff" stroke="#d85b5b" stroke-width="3"/><path d="M277 167v38h36" fill="none" stroke="#d85b5b" stroke-width="3"/>
+<rect x="198" y="225" width="96" height="34" rx="6" fill="#fdeeee"/><text x="246" y="248" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#b84747">PDF</text>
+<text x="246" y="284" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#43583f">Motorschakelingen</text>
+<text x="246" y="307" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#758477">één bestand · meerdere pagina's</text>
+<path d="M402 240h92" stroke="#d85b5b" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="520" y="160" width="357" height="114" rx="13" fill="#fff5f4" stroke="#d85b5b" stroke-width="3"/>
+<text x="698" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#a73f3f">DOWNLOAD HET SAMENGEVOEGDE BESTAND</text>
+<rect x="585" y="213" width="226" height="43" rx="8" fill="#e8342b"/><text x="698" y="241" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#fff">Download PDF</text>
+<text x="698" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#566756">Open het bestand en controleer alle pagina's.</text>
+</svg>

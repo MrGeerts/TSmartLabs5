@@ -1,0 +1,49 @@
+/* Shared presentation for the TSmartLabs horizontal wordmark in app headers and sidebars. */
+.brand.brand-lockup {
+  display: block !important;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  width: 100%;
+  max-width: 200px;
+  margin: 0 !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  border: 0;
+  background: transparent;
+  color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  letter-spacing: 0 !important;
+  text-decoration: none;
+}
+.sidebar .brand.brand-lockup,
+.brand-lockup-sidebar {
+  margin-bottom: 20px !important;
+}
+/* Lift sidebar wordmarks toward the shared top edge of each module layout. */
+@media (min-width: 761px) {
+  .sidebar .brand.brand-lockup { margin-top: -16px !important; }
+}
+@media (max-width: 760px) {
+  .sidebar .brand.brand-lockup { margin-top: -8px !important; }
+}
+.brand.brand-lockup .brand-lockup-image {
+  display: block !important;
+  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 200px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: left center;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+@media (max-width: 760px) {
+  .brand.brand-lockup { max-width: 198px; }
+  .brand.brand-lockup .brand-lockup-image { max-width: 198px !important; }
+}

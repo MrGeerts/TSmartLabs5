@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">3 · Open het afdrukvenster</text>
+
+<rect x="55" y="133" width="385" height="215" rx="12" fill="#fbfcfa" stroke="#dfe7dc" stroke-width="2"/>
+<text x="82" y="170" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">MENU</text>
+<rect x="80" y="186" width="330" height="48" rx="7" fill="#fff" stroke="#e2e9df"/><text x="104" y="216" font-family="Arial,sans-serif" font-size="17" fill="#4b5b4d">Bestand</text>
+<rect x="80" y="246" width="330" height="58" rx="8" fill="#fff5f4" stroke="#d85b5b" stroke-width="3"/><text x="104" y="282" font-family="Arial,sans-serif" font-size="18" font-weight="700" fill="#a73f3f">Afdrukken</text>
+<path d="M435 274 C500 274 520 238 568 224" fill="none" stroke="#d85b5b" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="585" y="160" width="310" height="150" rx="16" fill="#f4f7f2" stroke="#dce6d8" stroke-width="2"/>
+<text x="740" y="196" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#778a56">SNELTOETS</text>
+<rect x="624" y="216" width="92" height="58" rx="10" fill="#fff" stroke="#aab8a7" stroke-width="2"/><text x="670" y="253" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#34483a">Ctrl</text>
+<text x="755" y="253" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#839184">+</text>
+<rect x="793" y="216" width="54" height="58" rx="10" fill="#fff" stroke="#aab8a7" stroke-width="2"/><text x="820" y="253" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#34483a">P</text>
+<text x="740" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="14" fill="#68786b">Of kies Bestand → Afdrukken</text>
+</svg>

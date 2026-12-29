@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">3 · Selecteer de juiste PDF-bestanden</text>
+
+<rect x="70" y="132" width="820" height="222" rx="12" fill="#fbfcfa" stroke="#dfe7dc" stroke-width="2"/>
+<rect x="70" y="132" width="820" height="43" rx="12" fill="#f1f5ee"/><rect x="70" y="160" width="820" height="15" fill="#f1f5ee"/>
+<text x="97" y="160" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#43583f">BESTANDEN KIEZEN · SCHEMATISCHE WEERGAVE</text>
+<rect x="99" y="190" width="660" height="38" rx="5" fill="#e6effa" stroke="#aac0df"/><text x="124" y="215" font-family="Arial,sans-serif" font-size="15" fill="#344b62">✓  Tekening_01.pdf</text>
+<rect x="99" y="235" width="660" height="38" rx="5" fill="#e6effa" stroke="#aac0df"/><text x="124" y="260" font-family="Arial,sans-serif" font-size="15" fill="#344b62">✓  Tekening_02.pdf</text>
+<rect x="99" y="280" width="660" height="38" rx="5" fill="#e6effa" stroke="#aac0df"/><text x="124" y="305" font-family="Arial,sans-serif" font-size="15" fill="#344b62">✓  Tekening_03.pdf</text>
+<rect x="775" y="276" width="90" height="43" rx="7" fill="#fff5f4" stroke="#d85b5b" stroke-width="3"/><text x="820" y="304" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#a73f3f">Openen</text>
+<text x="105" y="339" font-family="Arial,sans-serif" font-size="13" fill="#758477">Selecteer alleen de PDF-bestanden die je moet samenvoegen.</text>
+</svg>

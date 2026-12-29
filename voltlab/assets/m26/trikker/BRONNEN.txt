@@ -1,0 +1,15 @@
+Trikker-schermafbeeldingen in deze map
+
+Bron: officiële Trikker-handleiding, https://www.trikker.be/handleiding
+De afbeeldingen zijn overgenomen uit de Nederlandstalige Trikker-handleiding (bronpaden onder /en/trikker-manual/nl/). De webpagina noemt versie 2.0.6.
+
+- trikker-eendraadschema.png — /1-Eendraadschema.png
+- trikker-es-toevoegpunten.png — /scenes/es-toevoegpunten.png
+- trikker-situatieplan.png — /2-Grondplan.png
+- trikker-sp-bouwelementen.png — /scenes/sp-bouwelementen-voorbeeld.png
+- trikker-sp-symbolen.png — /scenes/sp-symbolen-detail.png
+- m26-situatieplan-lesvoorbeeld.png — originele screenshot aangeleverd in de opdrachtcontext; de bron vermeldt “enkel te gebruiken voor educatieve doeleinden” en “schema’s niet geldig voor keuring”.
+- m26-situatieplan-lesvoorbeeld-gemarkeerd.png — dezelfde screenshot met vier halfdoorzichtige gele aanduidingen rond lichtpunt A1, bedieningspunt A1, dubbel stopcontact E3 en contactdoos J1.
+- legend-lichtpunt.png, legend-bedieningspunt.png, legend-stopcontact.png, legend-contactdoos.png — uitsneden uit de aangeleverde Trikker-screenshot, gebruikt als een beperkte voorbeeldlegende. De stopcontactuitsnede toont E3: een dubbel stopcontact in de kring van automaat E, die acht stopcontactplaatsen omvat volgens de opdrachtcontext.
+
+De handleidingsscreenshots tonen de Trikker-interface en de bediening volgens die handleiding; ze zijn geen oplossing van de leerlingopdracht. De aparte lesillustraties in assets/m26 zijn leessteun en geen normatief ontwerp. De originele aangeleverde situatieplan-screenshot blijft ongewijzigd bewaard; de cirkels staan alleen op een aparte afgeleide afbeelding.

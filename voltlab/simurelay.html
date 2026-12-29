@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1711">
+  <meta name="application-name" content="TSmartLabs">
+  <title>Module 25 · Simurelay | TSmartLabs</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1711;--panel:#122019;--panel-2:#17271f;--line:#2a3e33;--text:#f1f6f2;--muted:#a8b7ad;--green:#35d59a;--green-dark:#0b7853;--gold:#f1c866}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 76% 18%,rgba(39,117,82,.24),transparent 40%),linear-gradient(145deg,#0b1711,#101d16 55%,#0a140f);color:var(--text);font-family:Inter,"Segoe UI",Arial,sans-serif}
+    a{color:inherit}
+    .shell{width:min(1160px,100% - 44px);margin:0 auto}
+    .topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(169,194,177,.15)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;letter-spacing:.02em}
+    .brand-mark{display:block;width:39px;height:39px;flex:none;border-radius:12px;background:#142f23;overflow:hidden;box-shadow:0 8px 28px rgba(20,47,35,.28)}.brand-mark img{display:block;width:100%;height:100%;object-fit:cover}
+    .brand-copy{display:grid;gap:2px}.brand-copy small{font-size:9px;letter-spacing:.2em;color:#9caf9f;font-weight:700}
+    .back-link{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:#cad7ce;font-size:13px;font-weight:700;padding:10px 14px;border:1px solid var(--line);border-radius:999px;transition:.18s ease}
+    .back-link:hover{border-color:#557665;color:white;transform:translateY(-1px)}
+    main{padding:66px 0 54px}
+    .hero{max-width:820px;margin:0 auto 38px;text-align:center}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(53,213,154,.24);border-radius:999px;color:#9ce8c7;background:rgba(29,125,84,.13);font-size:10px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+    .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px rgba(53,213,154,.75)}
+    h1{font-size:clamp(40px,7vw,72px);letter-spacing:-.055em;line-height:.98;margin:22px 0 16px;font-weight:850}
+    h1 span{color:var(--green)}
+    .intro{max-width:680px;margin:0 auto;color:#c0cec4;font-size:clamp(16px,2vw,19px);line-height:1.65}
+    .notice{max-width:890px;margin:0 auto 30px;padding:17px 20px;border:1px solid rgba(241,200,102,.25);border-radius:16px;background:rgba(241,200,102,.07);color:#e6ddc4;display:flex;gap:14px;align-items:flex-start;line-height:1.5;font-size:14px}
+    .notice-mark{flex:0 0 27px;height:27px;border-radius:9px;display:grid;place-items:center;background:rgba(241,200,102,.16);color:var(--gold);font-weight:900}
+    .notice b{color:#fff0c9}
+    .app-screenshot{max-width:890px;margin:0 auto 30px;overflow:hidden;border:1px solid rgba(169,194,177,.16);border-radius:18px;background:#0b130e;box-shadow:0 18px 44px rgba(0,0,0,.18)}
+    .app-screenshot img{display:block;width:100%;height:auto;max-height:560px;object-fit:contain;background:#080d0a}
+    .app-screenshot figcaption{padding:10px 14px;border-top:1px solid rgba(169,194,177,.12);color:#9eada2;font-size:11px;line-height:1.5}
+    .app-screenshot figcaption a{color:#9ce8c7;text-underline-offset:3px}
+    .section-title{max-width:890px;margin:0 auto 14px;color:#94a69a;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+    .stores{max-width:890px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .store-card{min-height:226px;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(155deg,rgba(25,42,33,.96),rgba(17,30,23,.96));display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 18px 44px rgba(0,0,0,.16);transition:border-color .18s ease,transform .18s ease}
+    .store-card:hover{border-color:#4a705b;transform:translateY(-3px)}
+    .store-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#1b3025;color:#96e6c3;font-weight:900;font-size:14px;letter-spacing:.02em}
+    .store-card h2{font-size:19px;letter-spacing:-.025em;margin:18px 0 6px}
+    .store-card p{margin:0 0 20px;color:var(--muted);font-size:13px;line-height:1.5}
+    .store-link{margin-top:auto;display:flex;width:100%;justify-content:center;align-items:center;gap:8px;padding:12px 14px;border-radius:11px;background:var(--green);color:#07150f;text-decoration:none;font-size:13px;font-weight:850;transition:background .18s ease,transform .18s ease}
+    .store-link:hover{background:#6be6b4;transform:translateY(-1px)}
+    .arrow{font-size:16px;line-height:1}
+    .credit{max-width:890px;margin:25px auto 0;padding:22px 24px;border:1px solid rgba(169,194,177,.14);border-radius:18px;background:rgba(12,22,16,.62);display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+    .credit h2{margin:0 0 7px;font-size:15px;letter-spacing:-.01em}.credit p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+    .credit a{color:#8ee6bf;text-underline-offset:3px}
+    .credit-badge{padding:9px 12px;border:1px solid rgba(53,213,154,.25);border-radius:999px;color:#a5edcc;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+    footer{max-width:890px;margin:24px auto 0;padding-top:18px;border-top:1px solid rgba(169,194,177,.12);display:flex;justify-content:space-between;gap:18px;color:#829288;font-size:11px;line-height:1.5}
+    .lpd-reference-placement{display:flex;justify-content:center;margin:18px auto 0}
+    @media(max-width:760px){.shell{width:min(100% - 28px,600px)}.topbar{height:68px}.back-link{font-size:12px;padding:9px 11px}.brand-copy{font-size:14px}main{padding:48px 0 36px}.stores{grid-template-columns:1fr}.store-card{min-height:0}.store-card p{margin-bottom:17px}.credit{grid-template-columns:1fr;padding:19px}.credit-badge{justify-self:start}footer{flex-direction:column;gap:8px}.lpd-reference-placement{margin-top:16px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+  <link rel="stylesheet" href="module-assignments.css?v=assignments-task-codes-20261211-v8">
+  <link rel="stylesheet" href="lpd-reference.css?v=lpdref-20261211-v8">
+  <link rel="stylesheet" href="readability.css?v=readability-20261211-v3">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app-icons/tsmartlabs-mark-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/tsmartlabs-192.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/app-icons/tsmartlabs-512.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/tsmartlabs-180.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="brand-lockup.css?v=tsmartlabs-lockup-v4">
+</head>
+<body data-readability-theme="dark">
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand brand-lockup" href="index.html" aria-label="Terug naar TSmartLabs"><img class="brand-lockup-image" src="assets/tsmartlabs-lockup-horizontal.svg?v=tsmartlabs-s-accent-20261211-v1" alt="TSmartLabs by TSM"></a>
+      <a class="back-link" href="index.html"><span aria-hidden="true">←</span> Terug naar modules</a>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <span class="eyebrow"><i aria-hidden="true"></i> Originele relais- en contactorsimulator</span>
+        <h1 id="page-title">Simu<span>relay</span></h1>
+        <p class="intro">Gebruik de originele Simurelay-app om klassieke elektromechanische stuurkringen te tekenen en te simuleren. Kies hieronder de officiële appwinkel voor jouw toestel.</p>
+      </section>
+
+      <figure class="app-screenshot">
+        <img src="assets/simurelay-google-play-screenshot.webp" alt="Originele Simurelay-schermafbeelding met een gesimuleerde motorstuurkring." loading="lazy" decoding="async">
+        <figcaption>Originele schermafbeelding uit de <a href="https://play.google.com/store/apps/details?id=com.mordiastudio.simurelayfree" target="_blank" rel="noopener noreferrer">officiële Google Play-vermelding</a> · Mordia Studio.</figcaption>
+      </figure>
+
+      <div class="notice" role="note">
+        <span class="notice-mark" aria-hidden="true">i</span>
+        <div><b>Simurelay is een zelfstandige app, geen websimulator.</b> Vanuit deze module open je de officiële storepagina. Installeer of open daar de originele app; die blijft ongewijzigd en draait buiten deze webpagina.</div>
+      </div>
+
+      <div class="section-title">Kies je toestel</div>
+      <section class="stores" aria-label="Officiële Simurelay-appwinkels">
+        <article class="store-card">
+          <span class="store-icon" aria-hidden="true">PC</span>
+          <h2>Windows / pc</h2>
+          <p>Bekijk Simurelay in de officiële Microsoft Store. Als de app al geïnstalleerd is, kun je ze daar openen.</p>
+          <a class="store-link" href="https://apps.microsoft.com/detail/9mwmfj4l40g1?hl=en-US&amp;gl=US" target="_blank" rel="noopener noreferrer">Microsoft Store <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="store-card">
+          <span class="store-icon" aria-hidden="true">AND</span>
+          <h2>Android</h2>
+          <p>Open de officiële Google Play-vermelding voor Android-telefoons en -tablets.</p>
+          <a class="store-link" href="https://play.google.com/store/apps/details?id=com.mordiastudio.simurelayfree" target="_blank" rel="noopener noreferrer">Google Play <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+        <article class="store-card">
+          <span class="store-icon" aria-hidden="true">iOS</span>
+          <h2>iPhone / iPad</h2>
+          <p>Open de officiële App Store-vermelding voor iPhone en iPad.</p>
+          <a class="store-link" href="https://apps.apple.com/us/app/simurelay/id1580180864" target="_blank" rel="noopener noreferrer">App Store <span class="arrow" aria-hidden="true">↗</span></a>
+        </article>
+      </section>
+
+      <section class="credit" aria-label="Maker en herkomst">
+        <div>
+          <h2>Originele maker</h2>
+          <p>Simurelay is ontwikkeld en uitgegeven door <a href="https://play.google.com/store/apps/developer?id=Mordia+Studio" target="_blank" rel="noopener noreferrer">Mordia Studio</a>. Google Play vermeldt Abdessamed Benkabouya als ontwikkelaar. TSmartLabs host, kopieert of wijzigt de Simurelay-app niet; deze module verwijst alleen naar de officiële appvermeldingen.</p>
+        </div>
+        <span class="credit-badge">Original app · Mordia Studio</span>
+      </section>
+
+      <footer>
+        <span>Module 25 · TSmartLabs</span>
+        <span>Simurelay en de bijbehorende rechten blijven bij Mordia Studio.</span>
+      </footer>
+      <div class="lpd-reference-placement" data-tsm-lpd-ref-placement></div>
+    </main>
+  </div>
+  <script defer src="lpd-reference-data.js?v=lpdref-20261211-v16"></script>
+  <script defer src="lpd-reference.js?v=lpdref-20261211-v8"></script>
+  <script defer src="module-assignments.js?v=module-tasks-20261211-v35"></script>
+
+<script defer src="learning-tracker.js?v=learning-tracker-20261211-v5"></script>
+<script defer src="learning-module-adapter.js?v=learning-module-adapter-20261211-v5"></script>
+</body>
+</html>

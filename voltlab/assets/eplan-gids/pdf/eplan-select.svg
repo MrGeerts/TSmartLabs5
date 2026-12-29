@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d85b5b"/></marker></defs>
+<rect width="960" height="420" rx="18" fill="#f4f7f2"/>
+<rect x="18" y="18" width="924" height="384" rx="15" fill="#fff" stroke="#dfe8dc" stroke-width="2"/>
+<rect x="18" y="18" width="924" height="46" rx="15" fill="#eef4e8"/>
+<rect x="18" y="49" width="924" height="15" fill="#eef4e8"/>
+<circle cx="43" cy="41" r="6" fill="#a7c83d"/><circle cx="62" cy="41" r="6" fill="#c6d6b5"/>
+<text x="82" y="45" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#43583f">SCHEMATISCHE ILLUSTRATIE · GEEN SCHERMAFBEELDING</text>
+<text x="48" y="106" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#26352b">2 · Selecteer meerdere tekeningen</text>
+
+<rect x="54" y="132" width="590" height="216" rx="12" fill="#fbfcfa" stroke="#dfe7dc" stroke-width="2"/>
+<text x="80" y="166" font-family="Arial,sans-serif" font-size="17" font-weight="700" fill="#43583f">PAGINA-NAVIGATOR · GESELECTEERDE PAGINA'S</text>
+<rect x="78" y="185" width="540" height="39" rx="6" fill="#e6effa" stroke="#aac0df"/><text x="101" y="211" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#344b62">✓  01  Overzicht</text>
+<rect x="78" y="230" width="540" height="39" rx="6" fill="#e6effa" stroke="#aac0df"/><text x="101" y="256" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#344b62">✓  02  Stuurkring</text>
+<rect x="78" y="275" width="540" height="39" rx="6" fill="#e6effa" stroke="#aac0df"/><text x="101" y="301" font-family="Arial,sans-serif" font-size="16" font-weight="700" fill="#344b62">✓  03  Krachtkring</text>
+<rect x="68" y="178" width="560" height="143" rx="10" fill="none" stroke="#d85b5b" stroke-width="3"/>
+<path d="M664 238 C720 228 748 211 780 195" fill="none" stroke="#d85b5b" stroke-width="4" marker-end="url(#arrow)"/>
+<rect x="690" y="252" width="205" height="68" rx="12" fill="#fff5f4" stroke="#d85b5b" stroke-width="3"/>
+<text x="792" y="294" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="700" fill="#b84747">CTRL</text>
+<text x="695" y="346" font-family="Arial,sans-serif" font-size="14" font-weight="700" fill="#9d4545">Ingedrukt houden tijdens klikken</text>
+<text x="72" y="375" font-family="Arial,sans-serif" font-size="13" fill="#718071">Shift selecteert een aaneengesloten reeks pagina's.</text>
+</svg>

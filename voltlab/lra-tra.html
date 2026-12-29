@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18241d">
+  <meta name="application-name" content="TSmartLabs">
+  <meta name="description" content="Interactief leertraject over de LMRA (Laatste Minuut Risicoanalyse) en Taakrisicoanalyse (TRA).">
+  <title>Veilig werken | LMRA &amp; TRA · TSmartLabs</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/app-icons/tsmartlabs-mark-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/app-icons/tsmartlabs-192.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/app-icons/tsmartlabs-512.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/app-icons/tsmartlabs-180.png?v=tsmartlabs-s-accent-20261211-v1">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="lra-tra.css?v=lra-font-woff2-20261211-v1">
+  <link rel="stylesheet" href="lpd-reference.css?v=lpdref-20261211-v7">
+  <link rel="stylesheet" href="readability.css?v=readability-20261211-v3">
+  <link rel="stylesheet" href="brand-lockup.css?v=tsmartlabs-lockup-v4">
+</head>
+<body data-dashboard="index.html">
+  <div class="m27-shell" id="m27Shell">
+    <button class="menu-button" id="menuButton" type="button" aria-label="Navigatie openen" aria-expanded="false">☰</button>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-lockup" href="index.html" aria-label="Terug naar TSmartLabs"><img class="brand-lockup-image" src="assets/tsmartlabs-lockup-horizontal.svg?v=tsmartlabs-s-accent-20261211-v1" alt="TSmartLabs by TSM"></a>
+      <a class="back-link" href="index.html">← Terug naar dashboard</a>
+      <div class="module-tag">MODULE 27 <span>VEILIG WERKEN</span></div>
+      <h1>LMRA <span>&amp;</span><br>TRA ontwerpen</h1>
+      <p class="side-intro">Denk eerst na over het werk, de gevaren en wat je zelf kunt doen om risico’s te beheersen.</p>
+      <nav class="side-tools" aria-label="Module en analyses">
+        <button type="button" data-command="welcome" class="side-tool active"><span class="side-tool-icon">01</span><span>Welkom &amp; info</span></button>
+        <button type="button" data-command="home" class="side-tool"><span class="side-tool-icon">02</span><span>Keuze LMRA of TRA</span></button>
+        <button type="button" data-command="saved" class="side-tool"><span class="side-tool-icon">▤</span><span>Mijn analyses</span><b id="savedCount" class="saved-count">0</b></button>
+      </nav>
+      <div class="sidebar-progress" id="sidebarProgress" hidden>
+        <div class="progress-label"><span>JOUW VOORTGANG</span><b id="sideProgressLabel">0%</b></div>
+        <div class="progress-track"><i id="sideProgressBar"></i></div>
+        <div id="sideStepList" class="side-step-list"></div>
+      </div>
+      <div class="side-quote"><span class="quote-mark">●</span><div><b>Stop bij twijfel.</b><small>Een lage score is geen toestemming om te starten.</small></div></div>
+    </aside>
+
+    <main class="main-column">
+      <header class="topbar">
+        <div class="breadcrumb"><a href="index.html">MIJN MODULES</a><span>/</span><b>MODULE 27 · LMRA &amp; TRA</b></div>
+        <div class="topbar-actions">
+          <span id="saveStatus" class="save-status" role="status" aria-live="polite">Je analyses worden alleen in deze browser bewaard.</span>
+          <button type="button" class="topbar-button" data-command="save" id="manualSave" hidden>Bewaar nu</button>
+          <button type="button" class="topbar-button" data-command="import">JSON openen</button>
+        </div>
+      </header>
+      <div class="page-wrap">
+        <section class="module-head">
+          <div>
+            <div class="eyebrow"><span></span> MODULE 27 / VEILIG WERKEN</div>
+            <h2>Veilig werken <span>|</span> LMRA &amp; TRA<span class="heading-period">.</span></h2>
+            <p>Leer stap voor stap gevaren herkennen, risico’s beoordelen en concrete preventiemaatregelen bedenken. De gewone trajecten vullen niets voor je in; apart kun je een fictief AI-voorbeeld maken om te bespreken.</p>
+          </div>
+          <div class="module-pill"><span class="pill-dot"></span> LEER DENKEN ALS VAKMAN</div>
+        </section>
+
+        <div id="stage" class="stage" aria-live="polite"></div>
+
+        <footer class="page-footer">
+          <span>TSmartLabs <i>●</i> VEILIGHEID BEGINT MET NADENKEN</span>
+          <a href="index.html">NAAR DASHBOARD ↑</a>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <input id="jsonFile" type="file" accept=".json,application/json" hidden>
+  <div id="dialogRoot"></div>
+  <section id="printPreview" class="print-preview" hidden aria-label="Afdrukvoorbeeld">
+    <div class="preview-toolbar">
+      <div><b>Afdrukvoorbeeld</b><span id="previewTitle"></span></div>
+      <div class="preview-actions">
+        <button type="button" class="btn-secondary" data-action="close-preview">Terug naar analyse</button>
+        <button type="button" class="btn-primary" data-action="print-document">Afdrukken / bewaar als PDF</button>
+      </div>
+    </div>
+    <div id="documentSurface" class="document-surface"></div>
+  </section>
+
+  <script defer src="lra-tra-core.js?v=m27-20261211-v1"></script>
+  <script defer src="lra-tra.js?v=m27-20261211-v20"></script>
+  <script defer src="lpd-reference-data.js?v=lpdref-20261211-v16"></script>
+  <script defer src="lpd-reference.js?v=lpdref-20261211-v7"></script>
+
+<script defer src="learning-tracker.js?v=learning-tracker-20261211-v5"></script>
+<script defer src="learning-module-adapter.js?v=learning-module-adapter-20261211-v5"></script>
+</body>
+</html>

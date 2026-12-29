@@ -1,0 +1,68 @@
+/* Eén herkenbare vorige/volgende-navigatie voor alle TSmartLabs-lesmodules. */
+.tsm-module-navigation{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(9rem,auto) minmax(0,1fr)!important;
+  align-items:center;
+  gap:10px;
+  margin-top:18px;
+  padding:12px 0;
+  border-top:1px solid #edf1e9;
+}
+.tsm-module-navigation>button#prev,
+.tsm-module-navigation>button#previous,
+.tsm-module-navigation>button#next{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:auto;
+  min-width:0;
+  min-height:42px;
+  max-width:100%;
+  padding:10px 14px;
+  border:1px solid #e0e9dd;
+  border-radius:6px;
+  font:800 11px/1.4 'DM Sans',Arial,sans-serif;
+  text-align:center;
+  white-space:normal;
+  transition:filter .15s,background .15s,border-color .15s;
+}
+.tsm-module-navigation>button#prev,
+.tsm-module-navigation>button#previous{
+  justify-self:start;
+  background:#fff;
+  color:#61725e;
+}
+.tsm-module-navigation>button#next{
+  justify-self:end;
+  border-color:#a6c83c;
+  background:#a6c83c;
+  color:#27351e;
+}
+.tsm-module-navigation>button#prev:hover:not(:disabled),
+.tsm-module-navigation>button#previous:hover:not(:disabled),
+.tsm-module-navigation>button#next:hover:not(:disabled){filter:brightness(.96)}
+.tsm-module-navigation>button#prev:focus-visible,
+.tsm-module-navigation>button#previous:focus-visible,
+.tsm-module-navigation>button#next:focus-visible{
+  outline:3px solid #a6c83c66;
+  outline-offset:2px;
+}
+.tsm-module-navigation>button#prev:disabled,
+.tsm-module-navigation>button#previous:disabled,
+.tsm-module-navigation>button#next:disabled{opacity:.48;cursor:not-allowed}
+.tsm-module-navigation>.tsm-module-step-count{
+  justify-self:center;
+  color:#788678;
+  font-size:10px;
+  font-weight:800;
+  line-height:1.4;
+  text-align:center;
+  white-space:nowrap;
+}
+@media(max-width:550px){
+  .tsm-module-navigation{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:9px;padding:12px 0}
+  .tsm-module-navigation>.tsm-module-step-count{grid-column:1/-1;grid-row:1}
+  .tsm-module-navigation>button#prev,
+  .tsm-module-navigation>button#previous{grid-column:1;grid-row:2;width:100%;padding:9px 7px}
+  .tsm-module-navigation>button#next{grid-column:2;grid-row:2;width:100%;padding:9px 7px}
+}
